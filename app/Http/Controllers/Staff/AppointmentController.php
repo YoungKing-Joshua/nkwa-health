@@ -3,16 +3,20 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Enums\AppointmentStatus;
+use App\Enums\RequestStatus;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Staff\Appointments\AppointmentRequest;
 use App\Http\Requests\Staff\Appointments\CancelAppointmentRequest;
+use App\Http\Requests\Staff\Appointments\SaveAppointmentRequest;
+use App\Http\Resources\Staff\AppointmentRequestResource;
 use App\Http\Resources\Staff\AppointmentResource;
 use App\Models\Appointment;
+use App\Models\AppointmentRequest;
 use App\Models\Patient;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -43,31 +47,72 @@ class AppointmentController extends Controller
             'doctorId' => $doctorId,
             'appointments' => AppointmentResource::collection($appointments)->resolve(),
             'doctors' => User::doctors()->orderBy('name')->get(['id', 'name']),
+            // Pending requests from the public website, oldest first (front desk only).
+            'requests' => $user->can('viewAny', AppointmentRequest::class)
+                ? AppointmentRequestResource::collection(
+                    AppointmentRequest::query()->where('status', RequestStatus::Pending->value)->oldest()->get()
+                )->resolve()
+                : [],
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request): Response|RedirectResponse
     {
         $this->authorize('create', Appointment::class);
 
         // Arriving from a patient's page: ?patient=12 pre-selects them.
         $patient = Patient::find($request->integer('patient'));
 
+        // Arriving from a website request: ?request=7 pre-fills the date, time and reason.
+        $websiteRequest = AppointmentRequest::find($request->integer('request'));
+
+        if ($websiteRequest) {
+            if (! $request->user()->can('update', $websiteRequest)) {
+                $this->toast('That request has already been handled.', 'info');
+
+                return to_route('appointments.index');
+            }
+
+            $date = $websiteRequest->preferred_date->format('Y-m-d');
+        }
+
         return Inertia::render('staff/appointments/form', [
             'appointment' => null,
             'patient' => $patient?->only(['id', 'full_name', 'patient_number']),
             'doctors' => User::doctors()->orderBy('name')->get(['id', 'name']),
-            'defaultDate' => $this->dateFromRequest($request)->format('Y-m-d'),
+            'defaultDate' => $date ?? $this->dateFromRequest($request)->format('Y-m-d'),
+            'websiteRequest' => $websiteRequest ? [
+                ...AppointmentRequestResource::make($websiteRequest)->resolve(),
+                'suggested_time' => $websiteRequest->preferred_time->suggestedTime(),
+            ] : null,
         ]);
     }
 
-    public function store(AppointmentRequest $request): RedirectResponse
+    public function store(SaveAppointmentRequest $request): RedirectResponse
     {
-        $appointment = Appointment::create([
-            ...$request->appointmentData(),
-            'patient_id' => (int) $request->input('patient_id'),
-            'created_by' => $request->user()->id,
-        ]);
+        // A transaction: the booking and the request's "confirmed" status succeed or fail together.
+        $appointment = DB::transaction(function () use ($request) {
+            $appointment = Appointment::create([
+                ...$request->appointmentData(),
+                'patient_id' => (int) $request->input('patient_id'),
+                'created_by' => $request->user()->id,
+            ]);
+
+            // Booking from a website request marks that request as confirmed.
+            $websiteRequest = AppointmentRequest::query()
+                ->whereKey($request->integer('appointment_request_id'))
+                ->where('status', RequestStatus::Pending->value)
+                ->first();
+
+            $websiteRequest?->update([
+                'status' => RequestStatus::Confirmed,
+                'appointment_id' => $appointment->id,
+                'handled_by' => $request->user()->id,
+                'handled_at' => now(),
+            ]);
+
+            return $appointment;
+        });
 
         $this->toast('Appointment booked.');
 
@@ -91,7 +136,7 @@ class AppointmentController extends Controller
     /**
      * Rescheduling = updating the doctor / time of an existing appointment.
      */
-    public function update(AppointmentRequest $request, Appointment $appointment): RedirectResponse
+    public function update(SaveAppointmentRequest $request, Appointment $appointment): RedirectResponse
     {
         $appointment->update($request->appointmentData());
 

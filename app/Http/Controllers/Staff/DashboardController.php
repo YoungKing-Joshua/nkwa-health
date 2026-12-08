@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Enums\AppointmentStatus;
+use App\Enums\RequestStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Staff\AppointmentResource;
 use App\Models\Appointment;
+use App\Models\AppointmentRequest;
 use App\Models\Patient;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -29,6 +31,10 @@ class DashboardController extends Controller
                 'today_waiting' => (clone $today)->where('status', AppointmentStatus::Scheduled->value)->count(),
                 'today_completed' => (clone $today)->where('status', AppointmentStatus::Completed->value)->count(),
                 'patients' => Patient::count(),
+                // Website requests waiting for the front desk (null = this role doesn't handle them).
+                'pending_requests' => $user->can('viewAny', AppointmentRequest::class)
+                    ? AppointmentRequest::where('status', RequestStatus::Pending->value)->count()
+                    : null,
             ],
             'today' => AppointmentResource::collection(
                 (clone $today)->where('status', AppointmentStatus::Scheduled->value)

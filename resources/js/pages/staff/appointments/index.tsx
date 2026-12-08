@@ -1,13 +1,14 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import CancelAppointmentDialog from '@/components/staff/cancel-appointment-dialog';
+import DeclineRequestDialog from '@/components/staff/decline-request-dialog';
 import NativeSelect from '@/components/staff/native-select';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { create, edit, index } from '@/routes/appointments';
 import { show } from '@/routes/patients';
 import { edit as visitNote } from '@/routes/visit-notes';
-import type { Appointment, Doctor } from '@/types';
+import type { Appointment, Doctor, WebsiteRequest } from '@/types';
 
 /** Add (or subtract) days from a 'YYYY-MM-DD' string without timezone surprises. */
 function shiftDate(date: string, days: number): string {
@@ -28,11 +29,13 @@ export default function AppointmentsIndex({
     doctorId,
     appointments,
     doctors,
+    requests,
 }: {
     date: string;
     doctorId: number | null;
     appointments: Appointment[];
     doctors: Doctor[];
+    requests: WebsiteRequest[];
 }) {
     const { auth } = usePage().props;
     const go = (newDate: string, doctor: number | null = doctorId) =>
@@ -61,6 +64,61 @@ export default function AppointmentsIndex({
                         </Link>
                     </Button>
                 </div>
+
+                {requests.length > 0 && (
+                    <section
+                        aria-labelledby="requests-heading"
+                        className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/30"
+                    >
+                        <h2 id="requests-heading" className="mb-1 font-medium">
+                            Website requests{' '}
+                            <Badge>{requests.length} pending</Badge>
+                        </h2>
+                        <p className="mb-3 text-sm text-muted-foreground">
+                            Visitors who asked for an appointment on the public
+                            site. Call or WhatsApp them, then confirm (book a
+                            time) or decline.
+                        </p>
+                        <ul className="divide-y divide-emerald-200/70 text-sm dark:divide-emerald-900">
+                            {requests.map((r) => (
+                                <li
+                                    key={r.id}
+                                    className="flex flex-wrap items-center justify-between gap-2 py-2"
+                                >
+                                    <span>
+                                        <strong>{r.name}</strong> &middot;{' '}
+                                        <a
+                                            href={`tel:${r.phone}`}
+                                            className="underline"
+                                        >
+                                            {r.phone}
+                                        </a>
+                                        <span className="block text-muted-foreground">
+                                            {r.service} &middot; prefers{' '}
+                                            {r.preferred_time.toLowerCase()} on{' '}
+                                            {r.preferred_date} &middot; received{' '}
+                                            {new Date(
+                                                r.received_at,
+                                            ).toLocaleString()}
+                                        </span>
+                                    </span>
+                                    <span className="whitespace-nowrap">
+                                        <Button size="sm" asChild>
+                                            <Link
+                                                href={create({
+                                                    query: { request: r.id },
+                                                })}
+                                            >
+                                                Confirm
+                                            </Link>
+                                        </Button>
+                                        <DeclineRequestDialog request={r} />
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
 
                 <div className="flex flex-wrap items-center gap-2">
                     <Button

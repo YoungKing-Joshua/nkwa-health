@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppointmentRequest;
 use App\Models\AuditLog;
 use App\Models\Patient;
 use Illuminate\Http\Request;
@@ -29,7 +30,10 @@ class AuditLogController extends Controller
                 'created_at' => $log->created_at->toIso8601String(),
                 'event' => $log->event,
                 'record' => class_basename($log->auditable_type),
-                'user' => $log->user_id ? $log->user->name : 'System', // no user = console/seeder
+                // No user = a website visitor (public request form) or the console/seeder.
+                'user' => $log->user_id
+                    ? $log->user->name
+                    : ($log->auditable_type === AppointmentRequest::class ? 'Website visitor' : 'System'),
                 'patient' => $log->patient_id ? [
                     'id' => $log->patient->id,
                     'name' => $log->patient->full_name,

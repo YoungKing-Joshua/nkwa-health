@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             PatientSeeder::class,
             AppointmentSeeder::class,
+            AppointmentRequestSeeder::class,
             AuditDemoSeeder::class,
         ]);
     }

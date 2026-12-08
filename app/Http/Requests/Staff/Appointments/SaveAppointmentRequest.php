@@ -12,7 +12,7 @@ use Illuminate\Validation\Validator;
 /**
  * Validation for booking a new appointment and rescheduling an existing one.
  */
-class AppointmentRequest extends FormRequest
+class SaveAppointmentRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -37,6 +37,12 @@ class AppointmentRequest extends FormRequest
             'time' => ['required', 'date_format:H:i'],
             'duration_minutes' => ['required', 'integer', Rule::in([15, 30, 45, 60])],
             'reason' => ['nullable', 'string', 'max:255'],
+            // Set when the booking confirms a request from the public website.
+            'appointment_request_id' => [
+                $this->isRescheduling() ? 'prohibited' : 'nullable',
+                'integer',
+                Rule::exists('appointment_requests', 'id')->where('status', 'pending'),
+            ],
         ];
     }
 

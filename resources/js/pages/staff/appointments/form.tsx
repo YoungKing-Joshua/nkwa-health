@@ -6,18 +6,20 @@ import PatientPicker from '@/components/staff/patient-picker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { Appointment, Doctor } from '@/types';
+import type { Appointment, Doctor, WebsiteRequest } from '@/types';
 
 export default function AppointmentForm({
     appointment,
     patient,
     doctors,
     defaultDate,
+    websiteRequest,
 }: {
     appointment: Appointment | null;
     patient: { id: number; full_name: string; patient_number: string } | null;
     doctors: Doctor[];
     defaultDate: string;
+    websiteRequest: (WebsiteRequest & { suggested_time: string }) | null;
 }) {
     // One page for both "book" (appointment is null) and "reschedule".
     const formProps = appointment
@@ -38,9 +40,47 @@ export default function AppointmentForm({
                         : 'Book appointment'}
                 </h1>
 
+                {websiteRequest && (
+                    <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">
+                        <p className="font-medium">
+                            Confirming a request from the website
+                        </p>
+                        <p>
+                            {websiteRequest.name} &middot;{' '}
+                            <a
+                                href={`tel:${websiteRequest.phone}`}
+                                className="underline"
+                            >
+                                {websiteRequest.phone}
+                            </a>{' '}
+                            &middot; {websiteRequest.service} &middot; prefers{' '}
+                            {websiteRequest.preferred_time.toLowerCase()} on{' '}
+                            {websiteRequest.preferred_date}
+                        </p>
+                        <p className="mt-1 text-xs">
+                            Pick their patient record below. New to the clinic?{' '}
+                            <Link
+                                href="/patients/create"
+                                target="_blank"
+                                className="underline"
+                            >
+                                Register them first
+                            </Link>{' '}
+                            (opens in a new tab), then come back here.
+                        </p>
+                    </div>
+                )}
+
                 <Form {...formProps} className="space-y-5">
                     {({ processing, errors }) => (
                         <>
+                            {websiteRequest && (
+                                <input
+                                    type="hidden"
+                                    name="appointment_request_id"
+                                    value={websiteRequest.id}
+                                />
+                            )}
                             <div className="grid gap-2">
                                 <Label>Patient</Label>
                                 <PatientPicker
@@ -48,6 +88,9 @@ export default function AppointmentForm({
                                     locked={appointment !== null}
                                 />
                                 <InputError message={errors.patient_id} />
+                                <InputError
+                                    message={errors.appointment_request_id}
+                                />
                             </div>
 
                             <div className="grid gap-2">
@@ -92,7 +135,9 @@ export default function AppointmentForm({
                                         type="time"
                                         step={900}
                                         defaultValue={
-                                            appointment?.time ?? '09:00'
+                                            appointment?.time ??
+                                            websiteRequest?.suggested_time ??
+                                            '09:00'
                                         }
                                         required
                                     />
@@ -126,7 +171,11 @@ export default function AppointmentForm({
                                 <Input
                                     id="reason"
                                     name="reason"
-                                    defaultValue={appointment?.reason ?? ''}
+                                    defaultValue={
+                                        appointment?.reason ??
+                                        websiteRequest?.service ??
+                                        ''
+                                    }
                                 />
                                 <InputError message={errors.reason} />
                             </div>

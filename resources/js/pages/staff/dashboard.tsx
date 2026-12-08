@@ -10,6 +10,7 @@ type Stats = {
     today_waiting: number;
     today_completed: number;
     patients: number;
+    pending_requests: number | null; // null: this role doesn't handle website requests
 };
 
 function Stat({ label, value }: { label: string; value: number }) {
@@ -58,6 +59,14 @@ export default function Dashboard({
                         value={stats.today_completed}
                     />
                     <Stat label="Registered patients" value={stats.patients} />
+                    {stats.pending_requests !== null && (
+                        <Link href={appointmentsIndex()} className="rounded-xl">
+                            <Stat
+                                label="Website requests to review"
+                                value={stats.pending_requests}
+                            />
+                        </Link>
+                    )}
                 </div>
 
                 <section className="rounded-xl border p-4">

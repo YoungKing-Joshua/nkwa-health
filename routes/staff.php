@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Staff\AppointmentController;
+use App\Http\Controllers\Staff\AppointmentRequestController;
 use App\Http\Controllers\Staff\AuditLogController;
 use App\Http\Controllers\Staff\DashboardController;
 use App\Http\Controllers\Staff\PatientController;
@@ -21,6 +22,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Appointments: daily view (index), book (create/store), reschedule (edit/update), cancel.
     Route::patch('appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
     Route::resource('appointments', AppointmentController::class)->except(['show', 'destroy']);
+
+    // Requests from the public website: confirm = book an appointment (see appointments.create?request=),
+    // decline = this route.
+    Route::patch('appointment-requests/{appointmentRequest}/decline', [AppointmentRequestController::class, 'decline'])
+        ->name('appointment-requests.decline');
 
     // Visit notes: one per appointment; the same URL edits or creates it.
     Route::get('appointments/{appointment}/visit-note', [VisitNoteController::class, 'edit'])->name('visit-notes.edit');

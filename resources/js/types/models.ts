@@ -48,3 +48,15 @@ export type Appointment = {
 };
 
 export type Doctor = { id: number; name: string };
+
+/** A request submitted through the public website form. */
+export type WebsiteRequest = {
+    id: number;
+    name: string;
+    phone: string;
+    service: string;
+    preferred_date: string;
+    preferred_time: string;
+    received_at: string;
+    status: 'pending' | 'confirmed' | 'declined';
+};
