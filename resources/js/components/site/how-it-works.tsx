@@ -16,9 +16,9 @@ export default function HowItWorks() {
                     {steps.map((s, i) => (
                         <li
                             key={s.title}
-                            className="relative flex flex-col items-center gap-3 text-center"
+                            className="group relative flex flex-col items-center gap-3 text-center"
                         >
-                            <span className="flex size-14 items-center justify-center rounded-full bg-brand font-display text-xl font-extrabold text-white shadow-[0_8px_18px_rgb(23_107_89/0.25)] ring-8 ring-white">
+                            <span className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-light to-brand-dark font-display text-xl font-extrabold text-white shadow-[inset_0_2px_0_rgb(255_255_255/0.25),inset_0_-3px_6px_rgb(0_0_0/0.15),0_10px_20px_rgb(21_122_97/0.3)] ring-8 ring-white transition duration-300 group-hover:brightness-110 motion-safe:group-hover:-translate-y-1.5">
                                 {i + 1}
                             </span>
                             <h3 className="font-display text-xl font-bold text-forest">

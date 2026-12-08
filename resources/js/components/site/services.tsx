@@ -9,7 +9,7 @@ import type { ServiceOption } from '@/types';
 /** Homepage services band: six cards, each linking to its detail on the Services page. */
 export default function Services({ services }: { services: ServiceOption[] }) {
     return (
-        <section className="bg-sage px-5 py-20 sm:px-10 lg:py-28">
+        <section className="bg-gradient-to-b from-sage to-[#eaf5ef] px-5 py-20 sm:px-10 lg:py-28">
             <div className="mx-auto max-w-7xl">
                 <SectionHeading
                     center

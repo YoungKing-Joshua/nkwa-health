@@ -8,15 +8,15 @@ import { doctors } from '@/routes/site';
 /** Homepage teaser: the first four team members and a link to the full team. */
 export default function Doctors() {
     return (
-        <section className="bg-mist px-5 py-20 sm:px-10 lg:py-28">
-            <div className="mx-auto max-w-7xl">
+        <section className="bg-gradient-to-b from-mist to-[#eef8f4] px-5 py-20 sm:px-10 lg:py-28">
+            <div className="mx-auto max-w-5xl">
                 <SectionHeading
                     center
                     title="Meet our doctors"
                     intro="A small, dedicated team, so you see familiar faces at every visit."
                 />
 
-                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
                     {team.slice(0, 4).map((d) => (
                         <li key={d.slug}>
                             <DoctorCard doctor={d} />

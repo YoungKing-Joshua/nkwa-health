@@ -20,8 +20,8 @@ export default function Doctors() {
                 intro="A small, dedicated team, so you see familiar faces at every visit."
             />
 
-            <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-10">
-                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto max-w-5xl px-5 pb-24 sm:px-10">
+                <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
                     {team.map((d) => (
                         <li key={d.slug}>
                             <DoctorCard doctor={d} showBio />

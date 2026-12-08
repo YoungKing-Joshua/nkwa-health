@@ -104,14 +104,52 @@ export default function Contact({
                     {/* Replace this box with an embedded map (for example Google Maps) when the address is final. */}
                     <div
                         role="img"
-                        aria-label="Map placeholder"
-                        className="flex h-56 items-center justify-center rounded-3xl border-2 border-dashed border-brand/30 bg-mist text-center text-sm text-soft-ink"
+                        aria-label={`Map placeholder for ${clinic.address}`}
+                        className="relative h-60 overflow-hidden rounded-3xl bg-[#e3f0ea] shadow-card ring-1 ring-line/70"
                     >
-                        <span>
-                            Map placeholder
-                            <br />
-                            (embed a map here)
+                        {/* Simple street grid so the box reads as a map. */}
+                        <svg
+                            aria-hidden
+                            viewBox="0 0 400 240"
+                            preserveAspectRatio="xMidYMid slice"
+                            className="absolute inset-0 size-full"
+                        >
+                            <rect
+                                x="268"
+                                y="130"
+                                width="96"
+                                height="70"
+                                rx="10"
+                                fill="#cfe6da"
+                            />
+                            <rect
+                                x="40"
+                                y="24"
+                                width="110"
+                                height="64"
+                                rx="10"
+                                fill="#d4e9de"
+                            />
+                            <g stroke="#fff" strokeLinecap="round" fill="none">
+                                <path d="M-10 120H410" strokeWidth="14" />
+                                <path d="M200 -10V250" strokeWidth="14" />
+                                <path d="M-10 40L410 200" strokeWidth="8" />
+                                <path d="M80 250V120" strokeWidth="8" />
+                                <path d="M320 -10V120" strokeWidth="8" />
+                            </g>
+                        </svg>
+                        <span className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-[70%] items-center justify-center rounded-full bg-gradient-to-b from-brand-light to-brand-dark text-white shadow-lift">
+                            <MapPin aria-hidden className="size-6" />
                         </span>
+                        <p className="absolute inset-x-4 bottom-4 rounded-xl bg-white px-4 py-2.5 text-sm text-ink shadow-card">
+                            <span className="font-semibold text-forest">
+                                Our location
+                            </span>
+                            <span className="text-soft-ink">
+                                {' '}
+                                · {clinic.address}
+                            </span>
+                        </p>
                     </div>
                 </div>
 

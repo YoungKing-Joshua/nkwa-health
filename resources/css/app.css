@@ -147,12 +147,13 @@
  * the shadcn variables above; these are only used by components under components/site.
  */
 @theme {
-    --color-brand: #176b59;
-    --color-brand-dark: #0f5f4e;
-    --color-forest: #244b45;
-    --color-deep: #06302e;
-    --color-sage: #e6f1ec;
-    --color-mist: #f0f8f7;
+    --color-brand: #157a61;
+    --color-brand-light: #1e8f73;
+    --color-brand-dark: #0d5b47;
+    --color-forest: #1f5148;
+    --color-deep: #052f2b;
+    --color-sage: #e2f1ea;
+    --color-mist: #e9f6f1;
     --color-lime: #cdeb6b;
     --color-ink: #16302b;
     --color-soft-ink: #4b635d;
@@ -162,9 +163,11 @@
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     --shadow-card:
-        0 1px 2px rgb(22 48 43 / 0.06), 0 8px 24px rgb(22 48 43 / 0.08);
+        0 1px 2px rgb(22 48 43 / 0.05), 0 4px 12px rgb(22 48 43 / 0.05),
+        0 14px 32px rgb(22 48 43 / 0.07);
     --shadow-lift:
-        0 2px 4px rgb(22 48 43 / 0.06), 0 16px 40px rgb(22 48 43 / 0.14);
+        0 2px 4px rgb(22 48 43 / 0.05), 0 10px 24px rgb(22 48 43 / 0.08),
+        0 24px 56px rgb(22 48 43 / 0.12);
 
     @keyframes site-fade-up {
         from {

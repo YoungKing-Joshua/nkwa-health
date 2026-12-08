@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { MapPin, Phone } from 'lucide-react';
+import Leaf from '@/components/site/leaf';
 import RequestForm from '@/components/site/request-form';
 import { contact } from '@/routes/site';
 import type { Clinic, RequestFormProps } from '@/types';
@@ -12,9 +13,10 @@ export default function BookingBand({
     return (
         <section
             id="request"
-            className="bg-gradient-to-br from-sage via-mist to-sage px-5 py-20 sm:px-10 lg:py-28"
+            className="relative overflow-hidden bg-gradient-to-br from-sage via-mist to-[#d9eee5] px-5 py-20 sm:px-10 lg:py-28"
         >
-            <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <Leaf className="-bottom-20 -left-10 w-72 rotate-[18deg] text-brand/[0.07]" />{' '}
+            <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
                 <div className="flex flex-col gap-6">
                     <h2 className="font-display text-3xl leading-[1.15] font-extrabold tracking-tight text-forest sm:text-4xl">
                         Your health matters. Let us get you scheduled.

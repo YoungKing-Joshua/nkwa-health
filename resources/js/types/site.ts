@@ -6,6 +6,7 @@ export type Clinic = {
     emergency_number: string;
     hours: string;
     request_window_days: number;
+    social: Record<'facebook' | 'x' | 'youtube' | 'linkedin', string>;
 };
 
 export type ServiceOption = {

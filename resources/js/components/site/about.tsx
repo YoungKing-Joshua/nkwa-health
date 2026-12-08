@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { CheckCircle2 } from 'lucide-react';
 import { aboutPoints } from '@/components/site/content';
 import { photos } from '@/components/site/images';
+import Photo from '@/components/site/photo';
 import { pill } from '@/components/site/ui';
 import { doctors } from '@/routes/site';
 
@@ -12,14 +13,7 @@ export default function About() {
     return (
         <section id="about" className="bg-white px-5 pb-24 sm:px-10 lg:pb-32">
             <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-                <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lift"
-                />
+                <Photo photo={photo} className="rounded-3xl shadow-lift" />
 
                 <div className="flex flex-col gap-5">
                     <h2 className="font-display text-3xl leading-[1.15] font-extrabold tracking-tight text-forest sm:text-4xl">
