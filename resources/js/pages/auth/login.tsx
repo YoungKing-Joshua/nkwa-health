@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import { login as demoLogin } from '@/routes/demo';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -11,12 +12,19 @@ import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 import PasskeyVerify from '@/components/passkey-verify';
 
+type DemoAccount = { role: string; label: string; description: string };
+
 type Props = {
     status?: string;
     canResetPassword: boolean;
+    demoAccounts?: DemoAccount[] | null;
 };
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({
+    status,
+    canResetPassword,
+    demoAccounts,
+}: Props) {
     return (
         <>
             <Head title="Log in" />
@@ -94,6 +102,49 @@ export default function Login({ status, canResetPassword }: Props) {
                 )}
             </Form>
 
+            {demoAccounts && demoAccounts.length > 0 && (
+                <section
+                    aria-labelledby="demo-heading"
+                    className="rounded-xl border border-dashed bg-muted/40 p-4"
+                >
+                    <h2 id="demo-heading" className="text-sm font-semibold">
+                        Try a demo
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        Sample data only. Sign in as a role to look around; no
+                        password needed.
+                    </p>
+                    <div className="mt-3 grid gap-2">
+                        {demoAccounts.map((a) => (
+                            <Form
+                                key={a.role}
+                                {...demoLogin.form(a.role)}
+                                className="contents"
+                            >
+                                {({ processing }) => (
+                                    <Button
+                                        type="submit"
+                                        variant="outline"
+                                        disabled={processing}
+                                        className="h-auto justify-start gap-3 py-2 text-left whitespace-normal"
+                                        data-test={`demo-login-${a.role}`}
+                                    >
+                                        {processing && <Spinner />}
+                                        <span className="flex flex-col">
+                                            <span className="font-medium">
+                                                Continue as {a.label}
+                                            </span>
+                                            <span className="text-xs font-normal text-muted-foreground">
+                                                {a.description}
+                                            </span>
+                                        </span>
+                                    </Button>
+                                )}
+                            </Form>
+                        ))}
+                    </div>
+                </section>
+            )}
             {status && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">
                     {status}
