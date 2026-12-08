@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { History, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { index as auditLogIndex } from '@/routes/audit-log';
 import { edit } from '@/routes/patients';
 import type { Patient } from '@/types';
 
@@ -24,6 +25,8 @@ function Field({
 }
 
 export default function PatientShow({ patient }: { patient: Patient }) {
+    const { auth } = usePage().props;
+
     return (
         <>
             <Head title={patient.full_name} />
@@ -39,11 +42,24 @@ export default function PatientShow({ patient }: { patient: Patient }) {
                             <span className="capitalize">{patient.sex}</span>
                         </p>
                     </div>
-                    <Button variant="outline" asChild>
-                        <Link href={edit(patient.id)}>
-                            <Pencil /> Edit
-                        </Link>
-                    </Button>
+                    <div className="flex gap-2">
+                        {auth.user.role === 'admin' && (
+                            <Button variant="ghost" asChild>
+                                <Link
+                                    href={auditLogIndex({
+                                        query: { patient: patient.id },
+                                    })}
+                                >
+                                    <History /> History
+                                </Link>
+                            </Button>
+                        )}
+                        <Button variant="outline" asChild>
+                            <Link href={edit(patient.id)}>
+                                <Pencil /> Edit
+                            </Link>
+                        </Button>
+                    </div>
                 </div>
 
                 {patient.allergies && (

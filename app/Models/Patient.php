@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Sex;
+use App\Models\Concerns\Auditable;
 use Database\Factories\PatientFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -30,7 +31,7 @@ use Illuminate\Support\Carbon;
 class Patient extends Model
 {
     /** @use HasFactory<PatientFactory> */
-    use HasFactory;
+    use Auditable, HasFactory; // Auditable: every change is written to the audit log
 
     /**
      * $fillable lists the columns that may be set in bulk with Patient::create([...]).

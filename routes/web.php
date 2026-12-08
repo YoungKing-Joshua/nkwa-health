@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // index/create/store/edit/update routes in one line.
     Route::middleware('role:admin')->group(function () {
         Route::resource('staff', StaffController::class)->except(['show', 'destroy']);
+        Route::get('audit-log', [AuditLogController::class, 'index'])->name('audit-log.index');
     });
 });
 

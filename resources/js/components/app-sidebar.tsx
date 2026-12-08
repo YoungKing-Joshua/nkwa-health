@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, UserCog, Users } from 'lucide-react';
+import { History, LayoutGrid, UserCog, Users } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,6 +13,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as auditLogIndex } from '@/routes/audit-log';
 import { index as patientsIndex } from '@/routes/patients';
 import { index as staffIndex } from '@/routes/staff';
 import type { NavItem, Role } from '@/types';
@@ -36,6 +37,12 @@ const mainNavItems: RoleNavItem[] = [
         title: 'Staff',
         href: staffIndex(),
         icon: UserCog,
+        roles: ['admin'],
+    },
+    {
+        title: 'Audit log',
+        href: auditLogIndex(),
+        icon: History,
         roles: ['admin'],
     },
 ];
