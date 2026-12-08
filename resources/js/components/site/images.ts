@@ -10,8 +10,7 @@
  *   focus - the focal point, as 'x% y%' (CSS object-position). 50% 50% is the centre;
  *           raise the second number to show more of the lower part, lower it to keep a head in frame.
  *
- * The hero photo sits at the right of the hero and fades into the page on its left edge;
- * frame it with the hero `ratio`, `focus` and `mobileFocus`.
+ * The hero photo fills the whole hero, so its `focus` is the single setting for framing it.
  *
  * Never present stock photos of people as the clinic's real staff or patients.
  */
@@ -26,8 +25,6 @@ export type PhotoSpec = {
     ratio: string;
     /** Focal point, CSS object-position syntax. */
     focus: string;
-    /** Optional different focal point for phones (used by the hero, which is framed differently there). */
-    mobileFocus?: string;
 };
 
 export const photos = {
@@ -36,12 +33,8 @@ export const photos = {
         width: 1280,
         height: 719,
         alt: 'A doctor talking with a patient in a bright consultation room',
-        // The hero shows the photo at the right with its left edge fading into the page.
-        // ratio = shape of that picture area on desktop; focus = which part of the photo it shows
-        // (desktop), mobileFocus = the same for phones. Here the foreground patient is cropped out.
-        ratio: '1 / 1',
-        focus: '90% 30%',
-        mobileFocus: '75% 30%',
+        ratio: '16 / 9',
+        focus: '75% 30%',
     },
     about: {
         src: `${dir}/about-clinic-interior.jpg`,
@@ -51,6 +44,7 @@ export const photos = {
         ratio: '3 / 2',
         focus: '50% 55%',
     },
+    // Not used on a page right now; kept as a ready-made consultation photo.
     services: {
         src: `${dir}/services-consultation.jpg`,
         width: 1000,
@@ -60,6 +54,25 @@ export const photos = {
         focus: '50% 40%',
     },
 } satisfies Record<string, PhotoSpec>;
+
+/**
+ * The person in the closing band on the Services page.
+ *
+ * This slot works best with a PNG with a transparent background (a person cut out, about 700px wide):
+ *   1. Save it as public/images/site/closing-person.png
+ *   2. Set `src` to that path, and `cutout: true`.
+ * A cut-out stands on the bottom edge of the band and rises slightly above it, with a faint
+ * heart-pulse shape behind. With `cutout: false` the image is shown as a photo in a rounded frame.
+ */
+export const closingPerson: PhotoSpec & { cutout: boolean } = {
+    src: `${dir}/doctor-abena-owusu.jpg`,
+    width: 640,
+    height: 800,
+    alt: 'A smiling doctor in a white coat with her arms crossed',
+    ratio: '4 / 5',
+    focus: '50% 20%',
+    cutout: false,
+};
 
 /** Every team portrait uses the same 4:5 ratio; `focus` keeps the face in frame. */
 export const portrait = (

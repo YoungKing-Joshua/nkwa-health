@@ -3,8 +3,15 @@
  */
 
 /**
- * Bottom edge of the hero and of the inner-page headers.
- *   false = clean straight edge
- *   true  = gentle curve into the next section (current)
+ * Bottom edge of the homepage hero.
+ *   false = clean straight edge (current)
+ *   true  = gentle curve into the next section
  */
-export const heroCurvedEdge = true;
+export const heroCurvedEdge = false;
+
+/**
+ * Bottom edge of the inner-page headers (Services, Doctors, Contact).
+ *   true  = gentle curve (current)
+ *   false = clean straight edge
+ */
+export const pageHeaderCurvedEdge = true;

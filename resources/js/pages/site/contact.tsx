@@ -30,7 +30,7 @@ export default function Contact({
                 intro="Send us a request and we will call to confirm a time. For anything else, you will find us below."
             />
 
-            <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-24 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div className="mx-auto grid max-w-[85rem] gap-12 px-5 pt-6 pb-24 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
                 <div className="flex flex-col gap-8">
                     <ul className="flex flex-col gap-6">
                         <li className={row}>

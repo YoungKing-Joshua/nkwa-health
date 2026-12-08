@@ -20,7 +20,7 @@ export default function Doctors() {
                 intro="A small, dedicated team, so you see familiar faces at every visit."
             />
 
-            <div className="mx-auto max-w-5xl px-5 pt-4 pb-24 sm:px-10">
+            <div className="mx-auto max-w-[85rem] px-5 pt-4 pb-24 sm:px-10">
                 {/* Six members: 2 columns on phones and 3 on desktop, so every row is full. */}
                 <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
                     {team.map((d) => (

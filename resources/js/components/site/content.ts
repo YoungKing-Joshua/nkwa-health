@@ -50,6 +50,14 @@ export const aboutPoints = [
     'Simple appointment requests, confirmed by phone',
 ];
 
+/** The four points beside the closing band on the Services page. */
+export const commitments = [
+    'Caring, qualified doctors',
+    'Clear, honest advice',
+    'Simple appointment requests',
+    'Care for the whole family',
+];
+
 export const steps = [
     {
         title: 'Choose a service',

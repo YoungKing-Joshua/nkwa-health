@@ -1,7 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import ClosingBand from '@/components/site/closing-band';
-import { photos } from '@/components/site/images';
 import PageHeader from '@/components/site/page-header';
 import ServiceIcon from '@/components/site/service-icon';
 import { contact } from '@/routes/site';
@@ -23,7 +22,7 @@ export default function Services({ services }: SiteProps) {
             />
 
             {/* Compact cards, three per row on desktop. */}
-            <div className="mx-auto max-w-7xl px-5 pt-4 pb-20 sm:px-10">
+            <div className="mx-auto max-w-[85rem] px-5 pt-4 pb-20 sm:px-10">
                 <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((s) => (
                         <li key={s.value}>
@@ -58,7 +57,6 @@ export default function Services({ services }: SiteProps) {
             </div>
 
             <ClosingBand
-                photo={photos.services}
                 title="Ready to see a doctor?"
                 text="Send a request and we will call to confirm a time that suits you."
             />
