@@ -3,6 +3,10 @@
 A safe way to let visitors try the staff system. Everything in it is **sample data**: fictional people, `555` phone numbers
 and `.test` email addresses. No real personal data is involved.
 
+## Live demo
+
+**https://nkwa-health.vercel.app**: open [/login](https://nkwa-health.vercel.app/login) and use the Try a demo buttons. It is the public staff system plus website, running in demo mode on Vercel with sample data that resets when the server restarts (see [DEPLOY.md](DEPLOY.md)).
+
 ## Turning it on
 
 Demo mode is **off by default**. To enable it, set this in `.env`:

@@ -75,7 +75,8 @@ Contact details and social links are `CLINIC_*` values in `.env` (see `config/cl
 
 ### Demo accounts
 
-Want to let others try it? Set `APP_DEMO=true` for one-click sign-in buttons and safe locks: see [DEMO.md](DEMO.md).
+**Live demo: https://nkwa-health.vercel.app** (sample data, resets on restart; use the Try a demo buttons on the login page).
+To run your own, set `APP_DEMO=true` for one-click sign-in buttons and safe locks: see [DEMO.md](DEMO.md), and [DEPLOY.md](DEPLOY.md) for the Vercel setup.
 
 Created by the seeder. The password for all of them is `password`. **Local use only**: the seeder refuses to run when
 `APP_ENV=production`.
