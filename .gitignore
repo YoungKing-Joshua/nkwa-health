@@ -48,3 +48,5 @@ yarn-error.log
 *.sqlite
 *.sqlite-journal
 *.db
+.vercel
+.env.local
