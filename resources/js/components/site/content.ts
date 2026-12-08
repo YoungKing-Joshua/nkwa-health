@@ -65,67 +65,6 @@ export const steps = [
     },
 ];
 
-/** Longer text for the Services page, keyed by service value. */
-export const serviceDetails: Record<
-    string,
-    { summary: string; points: string[] }
-> = {
-    'general-consultation': {
-        summary:
-            'See a doctor for everyday health concerns, from a persistent cough to a long-running condition that needs review. We listen first, examine carefully and explain your options in plain language.',
-        points: [
-            'Assessment of new symptoms',
-            'Follow-up for ongoing conditions',
-            'Referrals when you need a specialist',
-        ],
-    },
-    laboratory: {
-        summary:
-            'On-site testing so you can get answers without travelling between facilities. Samples are handled carefully and results are explained by your doctor.',
-        points: [
-            'Common blood and urine tests',
-            'Results reviewed with your doctor',
-            'Clear guidance on any preparation',
-        ],
-    },
-    preventive: {
-        summary:
-            'Catch problems early and stay well. Regular check-ups and screening help you and your doctor spot changes before they become serious.',
-        points: [
-            'Routine health checks',
-            'Blood pressure and sugar screening',
-            'Advice on diet, activity and vaccines',
-        ],
-    },
-    'maternal-child': {
-        summary:
-            'Support for mothers and children, from antenatal visits to growth checks and childhood illness. A calm setting for the whole family.',
-        points: [
-            'Antenatal and postnatal visits',
-            'Child growth and development checks',
-            'Care for common childhood illnesses',
-        ],
-    },
-    specialist: {
-        summary:
-            'Specialist consultations where available. Tell us what you need when you request an appointment and we will confirm what we can offer.',
-        points: [
-            'Consultations by arrangement',
-            'Coordination with your regular doctor',
-            'Referral letters when needed',
-        ],
-    },
-    family: {
-        summary:
-            'One clinic for the whole household. Keep your family’s records together and see doctors who get to know you over time.',
-        points: [
-            'Care for adults, children and older relatives',
-            'Familiar faces at every visit',
-            'Appointments for several family members',
-        ],
-    },
-};
-
 /**
  * SAMPLE team: fictional names with stock-photo portraits (see public/images/site/CREDITS.md).
  * Replace with the real team and real photos before launch.

@@ -1,33 +1,29 @@
-import type { ReactNode } from 'react';
+import Curve from '@/components/site/curve';
+import Leaf from '@/components/site/leaf';
 
 /**
- * Top band of an inner page (Services, Doctors, Contact): title and intro,
- * with an optional photo as the second column so it is part of the layout.
+ * Compact top band of an inner page (Services, Doctors, Contact): title and intro,
+ * a faint leaf, and the same gentle curved edge as the hero (settings.ts).
  */
 export default function PageHeader({
     title,
     intro,
-    children,
 }: {
     title: string;
     intro: string;
-    children?: ReactNode;
 }) {
     return (
-        <section className="bg-gradient-to-b from-sage to-white px-5 pt-14 pb-12 sm:px-10 lg:pt-20 lg:pb-16">
-            <div
-                className={`mx-auto grid max-w-7xl items-center gap-10 lg:gap-16 ${children ? 'lg:grid-cols-2' : ''}`}
-            >
-                <div className="max-w-xl">
-                    <h1 className="font-display text-4xl leading-[1.1] font-extrabold tracking-tight text-forest sm:text-5xl">
-                        {title}
-                    </h1>
-                    <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-pretty text-soft-ink">
-                        {intro}
-                    </p>
-                </div>
-                {children}
+        <section className="relative overflow-hidden bg-gradient-to-br from-sage via-mist to-[#d4ece1] px-5 pt-10 pb-16 sm:px-10 lg:pt-14 lg:pb-20">
+            <Leaf className="-right-6 -bottom-12 w-56 rotate-[-14deg] text-brand/[0.08] lg:right-24 lg:w-64" />
+            <div className="relative mx-auto max-w-7xl">
+                <h1 className="font-display text-4xl leading-[1.1] font-extrabold tracking-tight text-forest sm:text-[2.75rem]">
+                    {title}
+                </h1>
+                <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-pretty text-soft-ink">
+                    {intro}
+                </p>
             </div>
+            <Curve />
         </section>
     );
 }

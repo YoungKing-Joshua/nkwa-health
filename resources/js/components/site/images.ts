@@ -10,7 +10,8 @@
  *   focus - the focal point, as 'x% y%' (CSS object-position). 50% 50% is the centre;
  *           raise the second number to show more of the lower part, lower it to keep a head in frame.
  *
- * The hero photo fills the whole hero, so its `focus` is the single setting for framing it.
+ * The hero photo sits at the right of the hero and fades into the page on its left edge;
+ * frame it with the hero `ratio`, `focus` and `mobileFocus`.
  *
  * Never present stock photos of people as the clinic's real staff or patients.
  */
@@ -25,6 +26,8 @@ export type PhotoSpec = {
     ratio: string;
     /** Focal point, CSS object-position syntax. */
     focus: string;
+    /** Optional different focal point for phones (used by the hero, which is framed differently there). */
+    mobileFocus?: string;
 };
 
 export const photos = {
@@ -33,8 +36,12 @@ export const photos = {
         width: 1280,
         height: 719,
         alt: 'A doctor talking with a patient in a bright consultation room',
-        ratio: '16 / 9',
-        focus: '75% 30%',
+        // The hero shows the photo at the right with its left edge fading into the page.
+        // ratio = shape of that picture area on desktop; focus = which part of the photo it shows
+        // (desktop), mobileFocus = the same for phones. Here the foreground patient is cropped out.
+        ratio: '1 / 1',
+        focus: '90% 30%',
+        mobileFocus: '75% 30%',
     },
     about: {
         src: `${dir}/about-clinic-interior.jpg`,

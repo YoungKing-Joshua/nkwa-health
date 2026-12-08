@@ -13,7 +13,7 @@ export default function BookingBand({
     return (
         <section
             id="request"
-            className="relative overflow-hidden bg-gradient-to-br from-sage via-mist to-[#d9eee5] px-5 py-20 sm:px-10 lg:py-28"
+            className="relative overflow-hidden bg-gradient-to-br from-[#cfe8dc] via-[#c3e3d4] to-[#b7ddcb] px-5 py-20 sm:px-10 lg:py-28"
         >
             <Leaf className="-bottom-20 -left-10 w-72 rotate-[18deg] text-brand/[0.07]" />{' '}
             <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">

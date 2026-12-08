@@ -3,8 +3,8 @@
  */
 
 /**
- * Hero bottom edge.
- *   false = clean straight edge (current)
- *   true  = soft curve into the next section
+ * Bottom edge of the hero and of the inner-page headers.
+ *   false = clean straight edge
+ *   true  = gentle curve into the next section (current)
  */
-export const heroCurvedEdge = false;
+export const heroCurvedEdge = true;

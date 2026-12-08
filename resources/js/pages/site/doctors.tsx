@@ -20,8 +20,9 @@ export default function Doctors() {
                 intro="A small, dedicated team, so you see familiar faces at every visit."
             />
 
-            <div className="mx-auto max-w-5xl px-5 pb-24 sm:px-10">
-                <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <div className="mx-auto max-w-5xl px-5 pt-4 pb-24 sm:px-10">
+                {/* Six members: 2 columns on phones and 3 on desktop, so every row is full. */}
+                <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
                     {team.map((d) => (
                         <li key={d.slug}>
                             <DoctorCard doctor={d} showBio />
@@ -34,7 +35,7 @@ export default function Doctors() {
                     stock photos, shown as placeholders.
                 </p>
 
-                <div className="mt-10">
+                <div className="mt-8">
                     <Link
                         href={`${contact().url}#request`}
                         className={pill.primary}
