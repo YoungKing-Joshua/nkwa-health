@@ -1,24 +1,24 @@
 import { Link, usePage } from '@inertiajs/react';
 import { navLinks } from '@/components/site/content';
 import Logo from '@/components/site/logo';
-import { login } from '@/routes';
+import { home, login } from '@/routes';
+import { services as servicesPage } from '@/routes/site';
 import type { SiteProps } from '@/types';
 
 export default function SiteFooter() {
     const { clinic, services, name } = usePage<SiteProps>().props;
-    const heading =
-        'mb-3 text-[13px] font-bold tracking-[0.12em] text-lime uppercase';
+    const heading = 'mb-3 font-display text-base font-bold text-lime';
     const item =
         'block min-h-8 py-0.5 text-[15px] text-[#BFD9CE] transition hover:text-white';
 
     return (
-        <footer id="contact" className="bg-deep px-5 pt-16 pb-5 sm:px-10">
+        <footer className="bg-deep px-5 pt-16 pb-5 sm:px-10">
             <div className="mx-auto flex max-w-7xl flex-col gap-10">
-                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
                     <div>
-                        <a href="#top" className="inline-block">
+                        <Link href={home()} className="inline-block">
                             <Logo light />
-                        </a>
+                        </Link>
                         <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-[#BFD9CE]">
                             Compassionate family healthcare, close to home.
                         </p>
@@ -27,18 +27,22 @@ export default function SiteFooter() {
                     <div>
                         <h2 className={heading}>Quick links</h2>
                         {navLinks.map((l) => (
-                            <a key={l.id} href={`#${l.id}`} className={item}>
+                            <Link key={l.label} href={l.href} className={item}>
                                 {l.label}
-                            </a>
+                            </Link>
                         ))}
                     </div>
 
                     <div>
                         <h2 className={heading}>Our services</h2>
                         {services.map((s) => (
-                            <a key={s.value} href="#services" className={item}>
+                            <Link
+                                key={s.value}
+                                href={`${servicesPage().url}#${s.value}`}
+                                className={item}
+                            >
                                 {s.label}
-                            </a>
+                            </Link>
                         ))}
                     </div>
 
@@ -61,7 +65,7 @@ export default function SiteFooter() {
                 <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-white/15 pt-2 text-sm text-[#BFD9CE]">
                     <p className="flex min-h-11 items-center">
                         &copy; {new Date().getFullYear()} {name}. Portfolio
-                        project, sample content.
+                        project with sample content.
                     </p>
                     <Link
                         href={login()}

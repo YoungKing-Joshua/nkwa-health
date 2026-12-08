@@ -1,18 +1,18 @@
+/** Heading for a page section: one title, optional short intro. No decorative labels. */
 export default function SectionHeading({
-    eyebrow,
     title,
     intro,
+    center = false,
 }: {
-    eyebrow: string;
     title: string;
     intro?: string;
+    center?: boolean;
 }) {
     return (
-        <div className="mb-12 flex max-w-2xl flex-col gap-3">
-            <p className="text-[13px] font-bold tracking-[0.14em] text-brand uppercase">
-                {eyebrow}
-            </p>
-            <h2 className="font-display text-3xl leading-[1.1] font-extrabold tracking-tight text-forest sm:text-4xl lg:text-[2.5rem]">
+        <div
+            className={`mb-12 flex max-w-2xl flex-col gap-3 ${center ? 'mx-auto items-center text-center' : ''}`}
+        >
+            <h2 className="font-display text-3xl leading-[1.15] font-extrabold tracking-tight text-forest sm:text-4xl">
                 {title}
             </h2>
             {intro && (

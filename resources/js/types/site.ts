@@ -14,8 +14,14 @@ export type ServiceOption = {
     description: string;
 };
 
+/** Props every public page receives (the header and footer read them). */
 export type SiteProps = {
     clinic: Clinic;
+    services: ServiceOption[];
+};
+
+/** Extra props on pages that show the appointment-request form. */
+export type RequestFormProps = {
     services: ServiceOption[];
     formToken: string;
     minDate: string;

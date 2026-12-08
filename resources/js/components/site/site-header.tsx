@@ -1,44 +1,14 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { navLinks } from '@/components/site/content';
 import Logo from '@/components/site/logo';
 import { pill } from '@/components/site/ui';
-import { login } from '@/routes';
+import { home, login } from '@/routes';
+import { contact } from '@/routes/site';
 import type { SiteProps } from '@/types';
 
-/** Highlights the nav link of the section currently on screen. */
-function useActiveSection(ids: string[]): string {
-    const [active, setActive] = useState(ids[0]);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries.find((e) => e.isIntersecting);
-
-                if (visible) {
-                    setActive(visible.target.id);
-                }
-            },
-            { rootMargin: '-35% 0px -55% 0px' },
-        );
-
-        ids.forEach((id) => {
-            const el = document.getElementById(id);
-
-            if (el) {
-                observer.observe(el);
-            }
-        });
-
-        return () => observer.disconnect();
-    }, [ids]);
-
-    return active;
-}
-
-const ids = navLinks.map((l) => l.id);
-
+/** Slim bar with the clinic's phone, email and opening hours (from config/clinic.php). */
 export function TopBar() {
     const { clinic } = usePage<SiteProps>().props;
     const item = 'flex min-h-11 items-center gap-2';
@@ -51,19 +21,19 @@ export function TopBar() {
                         <Phone aria-hidden className="size-4" />
                         {clinic.phone}
                     </a>
-                    <span className={`${item} hidden md:flex`}>
-                        <MapPin aria-hidden className="size-4" />
-                        {clinic.address}
-                    </span>
                     <a
                         href={`mailto:${clinic.email}`}
-                        className={`${item} hidden lg:flex`}
+                        className={`${item} max-md:hidden`}
                     >
                         <Mail aria-hidden className="size-4" />
                         {clinic.email}
                     </a>
+                    <span className={`${item} max-lg:hidden`}>
+                        <MapPin aria-hidden className="size-4" />
+                        {clinic.address}
+                    </span>
                 </div>
-                <span className={`${item} hidden sm:flex`}>
+                <span className={`${item} max-sm:hidden`}>
                     <Clock aria-hidden className="size-4" />
                     {clinic.hours}
                 </span>
@@ -74,34 +44,41 @@ export function TopBar() {
 
 export default function SiteHeader() {
     const [open, setOpen] = useState(false);
-    const active = useActiveSection(ids);
+    const { url } = usePage();
+    const path = url.split(/[?#]/)[0];
 
-    const linkClass = (id: string) =>
+    const isActive = (l: (typeof navLinks)[number]) =>
+        l.match === 'exact'
+            ? path === l.href
+            : l.match === 'prefix' && path.startsWith(l.href);
+
+    const linkClass = (active: boolean) =>
         `inline-flex min-h-11 items-center rounded-md px-1 text-base font-medium outline-none transition focus-visible:ring-4 focus-visible:ring-brand/30 ${
-            active === id
+            active
                 ? 'text-brand shadow-[inset_0_-3px_0_#176B59]'
                 : 'text-ink hover:text-brand'
         }`;
 
     return (
-        <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md">
             <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-10">
-                <a
-                    href="#top"
+                <Link
+                    href={home()}
                     className="rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
                 >
                     <Logo />
-                </a>
+                </Link>
 
                 <nav aria-label="Main" className="hidden gap-8 lg:flex">
                     {navLinks.map((l) => (
-                        <a
-                            key={l.id}
-                            href={`#${l.id}`}
-                            className={linkClass(l.id)}
+                        <Link
+                            key={l.label}
+                            href={l.href}
+                            className={linkClass(isActive(l))}
+                            aria-current={isActive(l) ? 'page' : undefined}
                         >
                             {l.label}
-                        </a>
+                        </Link>
                     ))}
                 </nav>
 
@@ -112,12 +89,12 @@ export default function SiteHeader() {
                     >
                         Staff login
                     </Link>
-                    <a
-                        href="#request"
+                    <Link
+                        href={`${contact().url}#request`}
                         className={`${pill.primary} max-sm:hidden`}
                     >
                         Book appointment
-                    </a>
+                    </Link>
                     <button
                         type="button"
                         className="inline-flex size-11 items-center justify-center rounded-full text-forest outline-none focus-visible:ring-4 focus-visible:ring-brand/30 lg:hidden"
@@ -139,25 +116,25 @@ export default function SiteHeader() {
                 >
                     <ul className="flex flex-col">
                         {navLinks.map((l) => (
-                            <li key={l.id}>
-                                <a
-                                    href={`#${l.id}`}
+                            <li key={l.label}>
+                                <Link
+                                    href={l.href}
                                     onClick={() => setOpen(false)}
                                     className="flex min-h-12 items-center border-b border-line/70 text-lg font-medium text-ink"
                                 >
                                     {l.label}
-                                </a>
+                                </Link>
                             </li>
                         ))}
                     </ul>
                     <div className="mt-4 flex flex-col gap-3">
-                        <a
-                            href="#request"
+                        <Link
+                            href={`${contact().url}#request`}
                             onClick={() => setOpen(false)}
                             className={pill.primary}
                         >
                             Book appointment
-                        </a>
+                        </Link>
                         <Link href={login()} className={pill.secondary}>
                             Staff login
                         </Link>

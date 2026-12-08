@@ -58,15 +58,15 @@ Change `APP_NAME="Nkwa Health Clinic"` in `.env`. The sidebar, page titles and d
 
 One project, two clearly separated areas:
 
-| | Public site | Staff system |
-|---|---|---|
-| Routes | `routes/site.php` (`/`, `POST /appointment-requests`) | `routes/staff.php`, `routes/settings.php` |
-| Controllers | `app/Http/Controllers/Site` | `app/Http/Controllers/Staff` |
-| Form requests | `app/Http/Requests/Site` | `app/Http/Requests/Staff/*` |
-| Pages | `resources/js/pages/site` | `resources/js/pages/staff` |
-| Components | `resources/js/components/site` | `resources/js/components/staff` |
-| Layouts | `resources/js/layouts/site` | `resources/js/layouts/staff` |
-| Tests | `tests/Feature/Site` | `tests/Feature/Staff` |
+|               | Public site                                           | Staff system                              |
+| ------------- | ----------------------------------------------------- | ----------------------------------------- |
+| Routes        | `routes/site.php` (`/`, `POST /appointment-requests`) | `routes/staff.php`, `routes/settings.php` |
+| Controllers   | `app/Http/Controllers/Site`                           | `app/Http/Controllers/Staff`              |
+| Form requests | `app/Http/Requests/Site`                              | `app/Http/Requests/Staff/*`               |
+| Pages         | `resources/js/pages/site`                             | `resources/js/pages/staff`                |
+| Components    | `resources/js/components/site`                        | `resources/js/components/staff`           |
+| Layouts       | `resources/js/layouts/site`                           | `resources/js/layouts/staff`              |
+| Tests         | `tests/Feature/Site`                                  | `tests/Feature/Staff`                     |
 
 `auth/` and `settings/` pages (login, profile) are shared and stay where they were.
 
@@ -81,9 +81,17 @@ a duplicate-pending-phone check, and a rate limit of 3 per minute / 8 per hour p
 ### Placeholder content
 
 All site content is sample content. Contact details come from `config/clinic.php` (set `CLINIC_PHONE`,
-`CLINIC_EMAIL`, `CLINIC_ADDRESS`, `CLINIC_EMERGENCY_NUMBER`, `CLINIC_HOURS` in `.env`). The hero and about pictures
-and the doctor portraits are illustrations; to use real photos put files in `public/images/site/` and set the paths in
-`resources/js/components/site/images.ts`. Doctor names live in `resources/js/components/site/content.ts`.
+`CLINIC_EMAIL`, `CLINIC_ADDRESS`, `CLINIC_EMERGENCY_NUMBER`, `CLINIC_HOURS` in `.env`).
+
+Pages: `/` (home), `/services`, `/doctors`, `/contact` (details, map placeholder and the request form;
+`?service=laboratory` pre-selects a service).
+
+Photos are Pixabay stock images saved in `public/images/site/` (credits in `CREDITS.md`). They are placeholders:
+the people shown are **not** clinic staff. Swap them by changing the paths in `resources/js/components/site/images.ts`.
+Team names and bios (fictional) live in `resources/js/components/site/content.ts`.
+
+Hero bottom edge: straight by default; set `heroCurvedEdge = true` in `resources/js/components/site/settings.ts`
+for the soft curve. Design notes are in `design/DESIGN.md`.
 
 ### Tests
 
