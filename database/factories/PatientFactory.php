@@ -13,11 +13,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PatientFactory extends Factory
 {
+    // Invented combinations of common West African names - not real people.
+    private const FIRST_NAMES = ['Ama', 'Kofi', 'Akosua', 'Kwame', 'Abena', 'Yaw', 'Efua', 'Kojo', 'Adwoa', 'Kwesi', 'Esi', 'Nana', 'Fatima', 'Ibrahim', 'Amina', 'Musa', 'Chidi', 'Ngozi', 'Tunde', 'Folake', 'Mariam', 'Samuel', 'Grace', 'Daniel', 'Priscilla', 'Emmanuel', 'Comfort', 'Isaac', 'Gifty', 'Joseph'];
+
+    private const LAST_NAMES = ['Mensah', 'Owusu', 'Boateng', 'Asante', 'Appiah', 'Osei', 'Agyeman', 'Adjei', 'Quaye', 'Tetteh', 'Amoah', 'Darko', 'Yeboah', 'Danso', 'Ofori', 'Sarpong', 'Abdulai', 'Mohammed', 'Okafor', 'Balogun', 'Nkrumah', 'Addo', 'Bonsu', 'Frimpong', 'Lamptey'];
+
     public function definition(): array
     {
         return [
-            'first_name' => fake()->firstName(),
-            'last_name' => fake()->lastName(),
+            'first_name' => fake()->randomElement(self::FIRST_NAMES),
+            'last_name' => fake()->randomElement(self::LAST_NAMES),
             'date_of_birth' => fake()->dateTimeBetween('-85 years', '-1 month')->format('Y-m-d'),
             'sex' => fake()->randomElement(Sex::cases()),
             // 555-style numbers can never belong to a real person.
