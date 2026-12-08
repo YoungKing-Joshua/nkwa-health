@@ -33,6 +33,11 @@ class DemoModeTest extends TestCase
         ];
     }
 
+    public function test_proxy_trust_is_off_unless_configured(): void
+    {
+        $this->assertNull(config('demo.trusted_proxies'));
+    }
+
     // ---- Normal mode (flag off, the default) -------------------------------------------------
 
     public function test_demo_mode_is_off_by_default(): void

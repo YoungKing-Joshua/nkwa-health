@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +29,20 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureRateLimiting();
+        $this->configureTrustedProxies();
+    }
+
+    /**
+     * Behind a hosting proxy (such as Vercel) the real scheme and host arrive in X-Forwarded-* headers.
+     * Off unless TRUSTED_PROXIES is set (comma-separated addresses, or * for any), so normal setups are unchanged.
+     */
+    protected function configureTrustedProxies(): void
+    {
+        $proxies = config('demo.trusted_proxies');
+
+        if (is_string($proxies) && $proxies !== '') {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
     }
 
     /**

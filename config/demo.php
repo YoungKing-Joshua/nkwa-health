@@ -11,6 +11,9 @@
 return [
     'enabled' => (bool) env('APP_DEMO', false),
 
+    // Only for hosted demos behind a proxy (see DEPLOY.md): trust X-Forwarded-* from these proxies, or * for any.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     // role value => sample account (must match UserSeeder) and what the button says.
     'accounts' => [
         'admin' => [
