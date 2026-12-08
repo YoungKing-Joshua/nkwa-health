@@ -35,14 +35,14 @@ appointment, and a role-based staff area where reception books visits, doctors w
 
 ## Screenshots
 
-| Services | Doctors |
-| --- | --- |
+| Services                                   | Doctors                                  |
+| ------------------------------------------ | ---------------------------------------- |
 | ![Services](docs/screenshots/services.jpg) | ![Doctors](docs/screenshots/doctors.jpg) |
 
 ![Contact and booking](docs/screenshots/contact.jpg)
 
-| Staff dashboard | Patients |
-| --- | --- |
+| Staff dashboard                                          | Patients                                         |
+| -------------------------------------------------------- | ------------------------------------------------ |
 | ![Staff dashboard](docs/screenshots/staff-dashboard.jpg) | ![Patients](docs/screenshots/staff-patients.jpg) |
 
 ![Appointments with website requests](docs/screenshots/staff-appointments.jpg)
@@ -75,28 +75,30 @@ Contact details and social links are `CLINIC_*` values in `.env` (see `config/cl
 
 ### Demo accounts
 
+Want to let others try it? Set `APP_DEMO=true` for one-click sign-in buttons and safe locks: see [DEMO.md](DEMO.md).
+
 Created by the seeder. The password for all of them is `password`. **Local use only**: the seeder refuses to run when
 `APP_ENV=production`.
 
-| Role | Email | Notes |
-| --- | --- | --- |
-| Admin | `admin@nkwa.test` | Everything, including staff accounts and the audit log |
-| Doctor | `doctor1@nkwa.test` (also `doctor2`, `doctor3`) | Own diary and visit notes |
-| Receptionist | `reception1@nkwa.test` (also `reception2`) | Patients and booking, no clinical notes |
+| Role         | Email                                           | Notes                                                  |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------ |
+| Admin        | `admin@nkwa.test`                               | Everything, including staff accounts and the audit log |
+| Doctor       | `doctor1@nkwa.test` (also `doctor2`, `doctor3`) | Own diary and visit notes                              |
+| Receptionist | `reception1@nkwa.test` (also `reception2`)      | Patients and booking, no clinical notes                |
 
 ## Architecture: public site vs staff system
 
 One project, two clearly separated areas that share only the base layout plumbing and the login screens.
 
-| | Public site | Staff system |
-| --- | --- | --- |
-| Routes | `routes/site.php` | `routes/staff.php`, `routes/settings.php` |
-| Controllers | `app/Http/Controllers/Site` | `app/Http/Controllers/Staff` |
-| Form requests | `app/Http/Requests/Site` | `app/Http/Requests/Staff` |
-| Pages | `resources/js/pages/site` | `resources/js/pages/staff` |
-| Components | `resources/js/components/site` | `resources/js/components/staff` |
-| Layouts | `resources/js/layouts/site` | `resources/js/layouts/staff` |
-| Tests | `tests/Feature/Site` | `tests/Feature/Staff` |
+|               | Public site                    | Staff system                              |
+| ------------- | ------------------------------ | ----------------------------------------- |
+| Routes        | `routes/site.php`              | `routes/staff.php`, `routes/settings.php` |
+| Controllers   | `app/Http/Controllers/Site`    | `app/Http/Controllers/Staff`              |
+| Form requests | `app/Http/Requests/Site`       | `app/Http/Requests/Staff`                 |
+| Pages         | `resources/js/pages/site`      | `resources/js/pages/staff`                |
+| Components    | `resources/js/components/site` | `resources/js/components/staff`           |
+| Layouts       | `resources/js/layouts/site`    | `resources/js/layouts/staff`              |
+| Tests         | `tests/Feature/Site`           | `tests/Feature/Staff`                     |
 
 The public site is unauthenticated and can only create a **pending** `AppointmentRequest`. Staff review it and confirm or
 decline; confirming creates the real appointment. Nothing on the public side can read patient data.
@@ -104,16 +106,16 @@ Shared site data (clinic details, services) comes from `app/Support/SiteData.php
 
 ## Roles and permissions
 
-|  | Admin | Doctor | Receptionist |
-| --- | :---: | :---: | :---: |
-| Manage staff accounts | yes | - | - |
-| Register / edit patients | yes | yes | yes |
-| Book / reschedule appointments | yes | - | yes |
-| Cancel appointments | yes | own only | yes |
-| Confirm / decline website requests | yes | - | yes |
-| Read visit notes | yes | yes | **no** |
-| Write visit notes | - | own appointments only | - |
-| Read audit log | yes | - | - |
+|                                    | Admin |        Doctor         | Receptionist |
+| ---------------------------------- | :---: | :-------------------: | :----------: |
+| Manage staff accounts              |  yes  |           -           |      -       |
+| Register / edit patients           |  yes  |          yes          |     yes      |
+| Book / reschedule appointments     |  yes  |           -           |     yes      |
+| Cancel appointments                |  yes  |       own only        |     yes      |
+| Confirm / decline website requests |  yes  |           -           |     yes      |
+| Read visit notes                   |  yes  |          yes          |    **no**    |
+| Write visit notes                  |   -   | own appointments only |      -       |
+| Read audit log                     |  yes  |           -           |      -       |
 
 Rules live in `app/Policies` and are covered by tests.
 
