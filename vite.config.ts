@@ -15,6 +15,13 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                // Public website fonts (headings / body).
+                bunny('Manrope', {
+                    weights: [500, 600, 700, 800],
+                }),
+                bunny('Inter', {
+                    weights: [400, 500, 600],
+                }),
             ],
         }),
         inertia(),

@@ -54,9 +54,45 @@ Change `APP_NAME="Nkwa Health Clinic"` in `.env`. The sidebar, page titles and d
 - All seed data is randomly generated and fictional (phone numbers use the 555 range).
 - Do not import real patient data into a development database or commit database dumps.
 
+## Public website and staff system
+
+One project, two clearly separated areas:
+
+| | Public site | Staff system |
+|---|---|---|
+| Routes | `routes/site.php` (`/`, `POST /appointment-requests`) | `routes/staff.php`, `routes/settings.php` |
+| Controllers | `app/Http/Controllers/Site` | `app/Http/Controllers/Staff` |
+| Form requests | `app/Http/Requests/Site` | `app/Http/Requests/Staff/*` |
+| Pages | `resources/js/pages/site` | `resources/js/pages/staff` |
+| Components | `resources/js/components/site` | `resources/js/components/staff` |
+| Layouts | `resources/js/layouts/site` | `resources/js/layouts/staff` |
+| Tests | `tests/Feature/Site` | `tests/Feature/Staff` |
+
+`auth/` and `settings/` pages (login, profile) are shared and stay where they were.
+
+### Appointment requests
+
+Visitors fill in the form at the bottom of `/`. It saves a **pending** `AppointmentRequest`; nothing is booked yet.
+Staff (admin and receptionist) see pending requests at the top of the Appointments page and either **book** them
+(which creates a real appointment and marks the request confirmed) or **decline** them. Every step is audit-logged.
+Spam protection: hidden honeypot field, a signed form-load timestamp (too fast or too old is rejected),
+a duplicate-pending-phone check, and a rate limit of 3 per minute / 8 per hour per IP.
+
+### Placeholder content
+
+All site content is sample content. Contact details come from `config/clinic.php` (set `CLINIC_PHONE`,
+`CLINIC_EMAIL`, `CLINIC_ADDRESS`, `CLINIC_EMERGENCY_NUMBER`, `CLINIC_HOURS` in `.env`). The hero and about pictures
+and the doctor portraits are illustrations; to use real photos put files in `public/images/site/` and set the paths in
+`resources/js/components/site/images.ts`. Doctor names live in `resources/js/components/site/content.ts`.
+
+### Tests
+
+Request-flow tests are written with Pest (`vendor/bin/pest`). The newest Pest needs PHP 8.4.1 or later; on older PHP,
+plain `php artisan test` skips those files.
+
 ## Where things live (Laravel map)
 
-- `app/Models` - Eloquent models (`Patient`, `Appointment`, `VisitNote`, `AuditLog`, `User`)
+- `app/Models` - Eloquent models (`Patient`, `Appointment`, `AppointmentRequest`, `VisitNote`, `AuditLog`, `User`)
 - `app/Http/Requests` - form requests (validation + "may this user do this?")
 - `app/Policies` - authorisation rules per model
 - `app/Models/Concerns/Auditable.php` - the audit-log trait
