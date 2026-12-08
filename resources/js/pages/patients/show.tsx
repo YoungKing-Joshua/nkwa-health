@@ -1,0 +1,101 @@
+import { Head, Link } from '@inertiajs/react';
+import { Pencil } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { edit } from '@/routes/patients';
+import type { Patient } from '@/types';
+
+function Field({
+    label,
+    value,
+}: {
+    label: string;
+    value: string | number | null;
+}) {
+    return (
+        <div>
+            <dt className="text-xs tracking-wide text-muted-foreground uppercase">
+                {label}
+            </dt>
+            <dd className="mt-0.5 text-sm whitespace-pre-line">
+                {value || '-'}
+            </dd>
+        </div>
+    );
+}
+
+export default function PatientShow({ patient }: { patient: Patient }) {
+    return (
+        <>
+            <Head title={patient.full_name} />
+            <div className="space-y-6 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h1 className="text-xl font-semibold">
+                            {patient.full_name}
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            {patient.patient_number} &middot; {patient.age}{' '}
+                            years &middot;{' '}
+                            <span className="capitalize">{patient.sex}</span>
+                        </p>
+                    </div>
+                    <Button variant="outline" asChild>
+                        <Link href={edit(patient.id)}>
+                            <Pencil /> Edit
+                        </Link>
+                    </Button>
+                </div>
+
+                {patient.allergies && (
+                    <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+                        <strong>Allergies:</strong> {patient.allergies}
+                    </div>
+                )}
+
+                <section className="rounded-xl border p-4">
+                    <h2 className="mb-3 font-medium">Contact</h2>
+                    <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <Field label="Phone" value={patient.phone} />
+                        <Field label="Email" value={patient.email} />
+                        <Field
+                            label="Date of birth"
+                            value={patient.date_of_birth}
+                        />
+                        <Field label="Address" value={patient.address} />
+                        <Field label="City" value={patient.city} />
+                        <Field
+                            label="Emergency contact"
+                            value={[
+                                patient.emergency_contact_name,
+                                patient.emergency_contact_phone,
+                            ]
+                                .filter(Boolean)
+                                .join(' - ')}
+                        />
+                    </dl>
+                </section>
+
+                <section className="rounded-xl border p-4">
+                    <h2 className="mb-3 font-medium">Medical</h2>
+                    <dl className="grid gap-4 sm:grid-cols-2">
+                        <Field
+                            label="Blood group"
+                            value={patient.blood_group}
+                        />
+                        <Field
+                            label="Medical history"
+                            value={patient.medical_history}
+                        />
+                    </dl>
+                </section>
+            </div>
+        </>
+    );
+}
+
+PatientShow.layout = {
+    breadcrumbs: [
+        { title: 'Patients', href: '/patients' },
+        { title: 'Patient', href: '#' },
+    ],
+};

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PatientController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +10,9 @@ Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
+
+    // Patients: register / search / view / edit. No destroy route on purpose.
+    Route::resource('patients', PatientController::class)->except(['destroy']);
 
     // Admin only: manage staff accounts. Route::resource creates the standard
     // index/create/store/edit/update routes in one line.
