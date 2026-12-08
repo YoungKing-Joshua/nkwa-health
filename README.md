@@ -5,26 +5,26 @@ The clinic name is read from `APP_NAME` in `.env`, so it can be rebranded withou
 
 ## What it does
 
-| Area | Details |
-| --- | --- |
-| Roles | `admin`, `doctor`, `receptionist` (one role per staff account) |
-| Patients | Register, search (name / patient no. / phone), view, edit. Records are never deleted. |
-| Appointments | Book, reschedule, cancel, daily view with doctor filter. Doctors cannot be double-booked. |
-| Visit notes | Doctors record notes per appointment; saving a note completes the appointment. |
-| Audit log | Every create/update/delete of a patient or visit note is recorded (who, when, old -> new). Admin-only page. |
-| Not included | Billing, pharmacy, patient portal, email/SMS reminders. |
+| Area         | Details                                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| Roles        | `admin`, `doctor`, `receptionist` (one role per staff account)                                              |
+| Patients     | Register, search (name / patient no. / phone), view, edit. Records are never deleted.                       |
+| Appointments | Book, reschedule, cancel, daily view with doctor filter. Doctors cannot be double-booked.                   |
+| Visit notes  | Doctors record notes per appointment; saving a note completes the appointment.                              |
+| Audit log    | Every create/update/delete of a patient or visit note is recorded (who, when, old -> new). Admin-only page. |
+| Not included | Billing, pharmacy, patient portal, email/SMS reminders.                                                     |
 
 ### Who can do what
 
-| | Admin | Doctor | Receptionist |
-| --- | :-: | :-: | :-: |
-| Manage staff accounts | yes | - | - |
-| Register / edit patients | yes | yes | yes |
-| Book / reschedule appointments | yes | - | yes |
-| Cancel appointments | yes | own only | yes |
-| Read visit notes | yes | yes | **no** |
-| Write visit notes | - | own appointments only | - |
-| Read audit log | yes | - | - |
+|                                | Admin |        Doctor         | Receptionist |
+| ------------------------------ | :---: | :-------------------: | :----------: |
+| Manage staff accounts          |  yes  |           -           |      -       |
+| Register / edit patients       |  yes  |          yes          |     yes      |
+| Book / reschedule appointments |  yes  |           -           |     yes      |
+| Cancel appointments            |  yes  |       own only        |     yes      |
+| Read visit notes               |  yes  |          yes          |    **no**    |
+| Write visit notes              |   -   | own appointments only |      -       |
+| Read audit log                 |  yes  |           -           |      -       |
 
 ## Run it locally
 
