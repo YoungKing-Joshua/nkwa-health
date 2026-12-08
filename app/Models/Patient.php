@@ -72,6 +72,12 @@ class Patient extends Model
         return $this->hasMany(Appointment::class);
     }
 
+    /** @return HasMany<VisitNote, $this> */
+    public function visitNotes(): HasMany
+    {
+        return $this->hasMany(VisitNote::class);
+    }
+
     protected static function booted(): void
     {
         // After a new patient is inserted we know the id, so we can build the patient number.

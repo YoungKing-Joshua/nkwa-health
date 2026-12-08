@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Appointment;
+use App\Models\VisitNote;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -41,9 +42,15 @@ class AppointmentResource extends JsonResource
                 'id' => $this->doctor->id,
                 'name' => $this->doctor->name,
             ]),
+            'has_visit_note' => $this->whenLoaded('visitNote', fn () => $this->visitNote !== null),
             'can' => [
                 'reschedule' => $user->can('update', $this->resource),
                 'cancel' => $user->can('cancel', $this->resource),
+                // Doctor: write/edit this visit's note. Admin: read it.
+                'record_visit' => $this->visitNote
+                    ? $user->can('update', $this->visitNote)
+                    : $user->can('create', [VisitNote::class, $this->resource]),
+                'view_visit' => $this->visitNote !== null && $user->can('view', $this->visitNote),
             ],
         ];
     }

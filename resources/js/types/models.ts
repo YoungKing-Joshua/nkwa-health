@@ -38,7 +38,13 @@ export type Appointment = {
         phone: string;
     };
     doctor?: { id: number; name: string };
-    can: { reschedule: boolean; cancel: boolean };
+    has_visit_note?: boolean;
+    can: {
+        reschedule: boolean;
+        cancel: boolean;
+        record_visit: boolean;
+        view_visit: boolean;
+    };
 };
 
 export type Doctor = { id: number; name: string };

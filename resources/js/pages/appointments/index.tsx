@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { create, edit, index } from '@/routes/appointments';
 import { show } from '@/routes/patients';
+import { edit as visitNote } from '@/routes/visit-notes';
 import type { Appointment, Doctor } from '@/types';
 
 /** Add (or subtract) days from a 'YYYY-MM-DD' string without timezone surprises. */
@@ -170,6 +171,33 @@ export default function AppointmentsIndex({
                                         </Badge>
                                     </td>
                                     <td className="p-3 text-right whitespace-nowrap">
+                                        {a.can.record_visit && (
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                asChild
+                                            >
+                                                <Link href={visitNote(a.id)}>
+                                                    {a.has_visit_note
+                                                        ? 'Edit note'
+                                                        : 'Record visit'}
+                                                </Link>
+                                            </Button>
+                                        )}
+                                        {!a.can.record_visit &&
+                                            a.can.view_visit && (
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    asChild
+                                                >
+                                                    <Link
+                                                        href={visitNote(a.id)}
+                                                    >
+                                                        View note
+                                                    </Link>
+                                                </Button>
+                                            )}
                                         {a.can.reschedule && (
                                             <Button
                                                 variant="ghost"

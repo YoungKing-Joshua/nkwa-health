@@ -31,7 +31,7 @@ class AppointmentController extends Controller
         $doctorId = $user->isDoctor() ? $user->id : ($request->integer('doctor') ?: null);
 
         $appointments = Appointment::query()
-            ->with(['patient', 'doctor'])
+            ->with(['patient', 'doctor', 'visitNote'])
             ->onDate($date)
             ->forDoctor($doctorId)
             ->orderBy('starts_at')

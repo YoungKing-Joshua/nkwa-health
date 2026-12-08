@@ -4,6 +4,7 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\VisitNoteController;
 use Illuminate\Support\Facades\Route;
 
 // The clinic is staff-only: the root URL sends everyone to the dashboard,
@@ -21,6 +22,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Appointments: daily view (index), book (create/store), reschedule (edit/update), cancel.
     Route::patch('appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
     Route::resource('appointments', AppointmentController::class)->except(['show', 'destroy']);
+
+    // Visit notes: one per appointment; the same URL edits or creates it.
+    Route::get('appointments/{appointment}/visit-note', [VisitNoteController::class, 'edit'])->name('visit-notes.edit');
+    Route::put('appointments/{appointment}/visit-note', [VisitNoteController::class, 'update'])->name('visit-notes.update');
 
     // Admin only: manage staff accounts. Route::resource creates the standard
     // index/create/store/edit/update routes in one line.

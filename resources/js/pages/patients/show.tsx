@@ -4,8 +4,17 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { index as auditLogIndex } from '@/routes/audit-log';
 import { edit } from '@/routes/patients';
+import { edit as viewNote } from '@/routes/visit-notes';
 import { create as bookAppointment } from '@/routes/appointments';
 import type { Appointment, Patient } from '@/types';
+
+type VisitNoteSummary = {
+    appointment_id: number;
+    date: string;
+    doctor: string;
+    complaint: string;
+    diagnosis: string | null;
+};
 
 function Field({
     label,
@@ -29,9 +38,11 @@ function Field({
 export default function PatientShow({
     patient,
     appointments,
+    visitNotes,
 }: {
     patient: Patient;
     appointments: Appointment[];
+    visitNotes: VisitNoteSummary[] | null; // null for receptionists (no access to clinical notes)
 }) {
     const { auth } = usePage().props;
 
@@ -123,6 +134,34 @@ export default function PatientShow({
                         />
                     </dl>
                 </section>
+
+                {visitNotes && (
+                    <section className="rounded-xl border p-4">
+                        <h2 className="mb-3 font-medium">Visit history</h2>
+                        {visitNotes.length === 0 ? (
+                            <p className="text-sm text-muted-foreground">
+                                No visit notes yet.
+                            </p>
+                        ) : (
+                            <ul className="divide-y text-sm">
+                                {visitNotes.map((n) => (
+                                    <li key={n.appointment_id} className="py-2">
+                                        <Link
+                                            href={viewNote(n.appointment_id)}
+                                            className="font-medium underline-offset-4 hover:underline"
+                                        >
+                                            {n.date} -{' '}
+                                            {n.diagnosis || n.complaint}
+                                        </Link>
+                                        <div className="text-muted-foreground">
+                                            {n.doctor}
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </section>
+                )}
 
                 <section className="rounded-xl border p-4">
                     <h2 className="mb-3 font-medium">Appointments</h2>

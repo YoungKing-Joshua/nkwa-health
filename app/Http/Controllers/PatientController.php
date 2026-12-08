@@ -6,6 +6,7 @@ use App\Enums\Sex;
 use App\Http\Requests\Patients\PatientRequest;
 use App\Http\Resources\AppointmentResource;
 use App\Models\Patient;
+use App\Models\VisitNote;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -68,7 +69,7 @@ class PatientController extends Controller
     }
 
     // {patient} in the URL is turned into a Patient model by Laravel (route model binding).
-    public function show(Patient $patient): Response
+    public function show(Request $request, Patient $patient): Response
     {
         $this->authorize('view', $patient);
 
@@ -78,9 +79,21 @@ class PatientController extends Controller
             ->limit(20)
             ->get();
 
+        // Clinical notes are only sent to users allowed to read them (not receptionists).
+        $visitNotes = $request->user()->can('viewAny', VisitNote::class)
+            ? $patient->visitNotes()->with('doctor:id,name')->latest()->limit(20)->get()->map(fn (VisitNote $note) => [
+                'appointment_id' => $note->appointment_id,
+                'date' => $note->created_at->format('Y-m-d'),
+                'doctor' => $note->doctor->name,
+                'complaint' => $note->complaint,
+                'diagnosis' => $note->diagnosis,
+            ])
+            : null;
+
         return Inertia::render('patients/show', [
             'patient' => $patient,
             'appointments' => AppointmentResource::collection($appointments)->resolve(),
+            'visitNotes' => $visitNotes,
         ]);
     }
 
