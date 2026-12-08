@@ -1,9 +1,11 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { History, Pencil } from 'lucide-react';
+import { CalendarPlus, History, Pencil } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { index as auditLogIndex } from '@/routes/audit-log';
 import { edit } from '@/routes/patients';
-import type { Patient } from '@/types';
+import { create as bookAppointment } from '@/routes/appointments';
+import type { Appointment, Patient } from '@/types';
 
 function Field({
     label,
@@ -24,7 +26,13 @@ function Field({
     );
 }
 
-export default function PatientShow({ patient }: { patient: Patient }) {
+export default function PatientShow({
+    patient,
+    appointments,
+}: {
+    patient: Patient;
+    appointments: Appointment[];
+}) {
     const { auth } = usePage().props;
 
     return (
@@ -51,6 +59,17 @@ export default function PatientShow({ patient }: { patient: Patient }) {
                                     })}
                                 >
                                     <History /> History
+                                </Link>
+                            </Button>
+                        )}
+                        {auth.user.role !== 'doctor' && (
+                            <Button asChild>
+                                <Link
+                                    href={bookAppointment({
+                                        query: { patient: patient.id },
+                                    })}
+                                >
+                                    <CalendarPlus /> Book appointment
                                 </Link>
                             </Button>
                         )}
@@ -103,6 +122,40 @@ export default function PatientShow({ patient }: { patient: Patient }) {
                             value={patient.medical_history}
                         />
                     </dl>
+                </section>
+
+                <section className="rounded-xl border p-4">
+                    <h2 className="mb-3 font-medium">Appointments</h2>
+                    {appointments.length === 0 ? (
+                        <p className="text-sm text-muted-foreground">
+                            No appointments yet.
+                        </p>
+                    ) : (
+                        <ul className="divide-y text-sm">
+                            {appointments.map((a) => (
+                                <li
+                                    key={a.id}
+                                    className="flex flex-wrap items-center justify-between gap-2 py-2"
+                                >
+                                    <span>
+                                        {a.date} {a.time} with {a.doctor?.name}
+                                        {a.reason && (
+                                            <span className="text-muted-foreground">
+                                                {' '}
+                                                - {a.reason}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <Badge
+                                        variant="secondary"
+                                        className="capitalize"
+                                    >
+                                        {a.status}
+                                    </Badge>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </section>
             </div>
         </>

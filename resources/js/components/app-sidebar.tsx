@@ -1,5 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { History, LayoutGrid, UserCog, Users } from 'lucide-react';
+import {
+    CalendarDays,
+    History,
+    LayoutGrid,
+    UserCog,
+    Users,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -13,6 +19,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as appointmentsIndex } from '@/routes/appointments';
 import { index as auditLogIndex } from '@/routes/audit-log';
 import { index as patientsIndex } from '@/routes/patients';
 import { index as staffIndex } from '@/routes/staff';
@@ -27,6 +34,11 @@ const mainNavItems: RoleNavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Appointments',
+        href: appointmentsIndex(),
+        icon: CalendarDays,
     },
     {
         title: 'Patients',

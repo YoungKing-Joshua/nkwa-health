@@ -19,3 +19,26 @@ export type Patient = {
 };
 
 export type Option = { value: string; label: string };
+
+export type AppointmentStatus = 'scheduled' | 'completed' | 'cancelled';
+
+export type Appointment = {
+    id: number;
+    date: string;
+    time: string;
+    end_time: string;
+    duration_minutes: number;
+    status: AppointmentStatus;
+    reason: string | null;
+    cancellation_reason: string | null;
+    patient?: {
+        id: number;
+        full_name: string;
+        patient_number: string;
+        phone: string;
+    };
+    doctor?: { id: number; name: string };
+    can: { reschedule: boolean; cancel: boolean };
+};
+
+export type Doctor = { id: number; name: string };

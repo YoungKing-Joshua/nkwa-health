@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\Sex;
 use App\Http\Requests\Patients\PatientRequest;
+use App\Http\Resources\AppointmentResource;
 use App\Models\Patient;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -29,6 +31,26 @@ class PatientController extends Controller
         ]);
     }
 
+    /**
+     * Small JSON search used by the patient picker on the appointment form.
+     */
+    public function lookup(Request $request): JsonResponse
+    {
+        $this->authorize('viewAny', Patient::class);
+
+        $patients = Patient::search($request->query('q'))
+            ->orderBy('last_name')
+            ->limit(8)
+            ->get(['id', 'first_name', 'last_name', 'patient_number', 'date_of_birth']);
+
+        return response()->json($patients->map(fn (Patient $p) => [
+            'id' => $p->id,
+            'full_name' => $p->full_name,
+            'patient_number' => $p->patient_number,
+            'age' => $p->age,
+        ]));
+    }
+
     public function create(): Response
     {
         $this->authorize('create', Patient::class);
@@ -50,7 +72,16 @@ class PatientController extends Controller
     {
         $this->authorize('view', $patient);
 
-        return Inertia::render('patients/show', ['patient' => $patient]);
+        $appointments = $patient->appointments()
+            ->with('doctor')
+            ->latest('starts_at')
+            ->limit(20)
+            ->get();
+
+        return Inertia::render('patients/show', [
+            'patient' => $patient,
+            'appointments' => AppointmentResource::collection($appointments)->resolve(),
+        ]);
     }
 
     public function edit(Patient $patient): Response
