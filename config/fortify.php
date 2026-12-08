@@ -161,7 +161,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Public sign-up is off: clinic staff accounts are created by an admin.
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([
