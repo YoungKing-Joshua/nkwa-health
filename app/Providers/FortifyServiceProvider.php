@@ -51,6 +51,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(fn (Request $request) => Inertia::render('auth/login', [
             'canResetPassword' => Features::enabled(Features::resetPasswords()),
             'status' => $request->session()->get('status'),
+            'demoAccounts' => $this->demoAccounts(),
         ]));
 
         Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/reset-password', [
@@ -70,6 +71,26 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/two-factor-challenge'));
 
         Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));
+    }
+
+    /**
+     * Buttons for the login page's demo panel (labels only, no emails), or null when demo mode is off.
+     *
+     * @return list<array{role: string, label: string, description: string}>|null
+     */
+    private function demoAccounts(): ?array
+    {
+        if (! config('demo.enabled')) {
+            return null;
+        }
+
+        $accounts = [];
+
+        foreach (config('demo.accounts') as $role => $account) {
+            $accounts[] = ['role' => (string) $role, 'label' => $account['label'], 'description' => $account['description']];
+        }
+
+        return $accounts;
     }
 
     /**
