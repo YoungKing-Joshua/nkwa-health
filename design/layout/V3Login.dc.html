@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Staff sign in, version 3</title>
+        <script src="./support.js"></script>
+    </head>
+    <body>
+        <x-dc>
+            <helmet>
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+                    rel="stylesheet"
+                />
+                <style>
+                    body {
+                        margin: 0;
+                        font-family: Inter, system-ui, sans-serif;
+                        color: #16302b;
+                    }
+                    a {
+                        color: inherit;
+                        text-decoration: none;
+                    }
+                    input,
+                    select,
+                    textarea,
+                    button {
+                        font-family: inherit;
+                    }
+                </style>
+            </helmet>
+            <div style="display: flex; flex-wrap: wrap; min-height: 820px">
+                <div
+                    style="
+                        flex: 1 1 440px;
+                        min-width: 0;
+                        box-sizing: border-box;
+                        background: #e6f1ec;
+                        display: flex;
+                        flex-direction: column;
+                        position: relative;
+                        min-height: 420px;
+                    "
+                >
+                    <div style="position: absolute; inset: 0">
+                        <svg
+                            viewBox="0 0 760 560"
+                            aria-hidden="true"
+                            preserveAspectRatio="xMidYMid slice"
+                            style="display: block; width: 100%; height: 100%"
+                        >
+                            <defs>
+                                <linearGradient
+                                    id="bg"
+                                    x1="0"
+                                    y1="0"
+                                    x2="1"
+                                    y2="1"
+                                >
+                                    <stop offset="0" stop-color="#F4F9F7" />
+                                    <stop offset="1" stop-color="#D3E7DF" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="760" height="560" fill="url(#bg)" />
+                            <rect
+                                x="40"
+                                y="30"
+                                width="150"
+                                height="300"
+                                rx="10"
+                                fill="#fff"
+                                opacity="0.65"
+                            />
+                            <rect
+                                x="210"
+                                y="30"
+                                width="150"
+                                height="300"
+                                rx="10"
+                                fill="#fff"
+                                opacity="0.5"
+                            />
+                            <rect
+                                x="440"
+                                y="60"
+                                width="130"
+                                height="150"
+                                rx="8"
+                                fill="#B9D3CA"
+                                opacity="0.5"
+                            />
+                            <ellipse
+                                cx="520"
+                                cy="190"
+                                rx="22"
+                                ry="52"
+                                fill="#4E9C7C"
+                                transform="rotate(-18 520 190)"
+                            />
+                            <ellipse
+                                cx="552"
+                                cy="178"
+                                rx="20"
+                                ry="56"
+                                fill="#3E8A6C"
+                                transform="rotate(12 552 178)"
+                            />
+                            <ellipse
+                                cx="490"
+                                cy="200"
+                                rx="18"
+                                ry="46"
+                                fill="#5FAE8D"
+                                transform="rotate(-38 490 200)"
+                            />
+                            <rect
+                                x="505"
+                                y="236"
+                                width="34"
+                                height="46"
+                                rx="6"
+                                fill="#E9EEEC"
+                            />
+                            <rect
+                                x="0"
+                                y="470"
+                                width="760"
+                                height="90"
+                                fill="#E7EEEB"
+                            />
+                            <path
+                                d="M520 560V474C520 432 574 416 640 412c66 4 120 20 120 62v86z"
+                                fill="#D9953A"
+                            />
+                            <path
+                                d="M560 560V480M600 560V470M680 560V470M720 560V480"
+                                stroke="#B5472A"
+                                stroke-width="6"
+                                opacity="0.7"
+                            />
+                            <path
+                                d="M612 362h56v50q-28 22-56 0z"
+                                fill="#6B4029"
+                            />
+                            <ellipse
+                                cx="640"
+                                cy="322"
+                                rx="58"
+                                ry="70"
+                                fill="#6B4029"
+                            />
+                            <path
+                                d="M580 312C574 234 608 216 646 216s74 20 68 96c-10-30-38-46-68-46s-54 16-66 46z"
+                                fill="#C98B2B"
+                            />
+                            <ellipse
+                                cx="652"
+                                cy="206"
+                                rx="42"
+                                ry="30"
+                                fill="#C98B2B"
+                            />
+                            <path
+                                d="M584 222C588 200 596 188 610 178"
+                                stroke="#B5472A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M606 222C610 200 618 188 632 178"
+                                stroke="#1E7F6A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M628 222C632 200 640 188 654 178"
+                                stroke="#B5472A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M650 222C654 200 662 188 676 178"
+                                stroke="#1E7F6A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M672 222C676 200 684 188 698 178"
+                                stroke="#B5472A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M694 222C698 200 706 188 720 178"
+                                stroke="#1E7F6A"
+                                stroke-width="7"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
+                            <circle cx="624" cy="326" r="5" fill="#241812" />
+                            <circle cx="662" cy="326" r="5" fill="#241812" />
+                            <path
+                                d="M622 354q20 18 40 0q-20 5-40 0z"
+                                fill="#fff"
+                                stroke="#4A241A"
+                                stroke-width="3"
+                                stroke-linejoin="round"
+                            />
+                            <circle
+                                cx="584"
+                                cy="348"
+                                r="9"
+                                fill="none"
+                                stroke="#E2B24D"
+                                stroke-width="4"
+                            />
+                            <path
+                                d="M268 190C252 260 246 320 258 392"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M268 190C252 260 246 320 258 392"
+                                fill="none"
+                                stroke="#4A3629"
+                                stroke-width="3"
+                                stroke-dasharray="2 9"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M282 190C270 260 270 320 284 392"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M282 190C270 260 270 320 284 392"
+                                fill="none"
+                                stroke="#4A3629"
+                                stroke-width="3"
+                                stroke-dasharray="2 9"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M392 190C408 260 414 320 402 392"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M392 190C408 260 414 320 402 392"
+                                fill="none"
+                                stroke="#4A3629"
+                                stroke-width="3"
+                                stroke-dasharray="2 9"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M378 190C390 260 390 320 376 392"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M378 190C390 260 390 320 376 392"
+                                fill="none"
+                                stroke="#4A3629"
+                                stroke-width="3"
+                                stroke-dasharray="2 9"
+                                stroke-linecap="round"
+                            />
+                            <path
+                                d="M110 560V432C110 384 160 352 214 340h232c54 12 104 44 104 92v128z"
+                                fill="#fff"
+                                stroke="#D3DDD9"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M292 340L330 426 368 340z"
+                                fill="#2F8FD0"
+                            />
+                            <path
+                                d="M214 340l78 0 40 92-30 40-88-72z"
+                                fill="#F4F7F6"
+                                stroke="#D3DDD9"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M446 340l-78 0-40 92 30 40 88-72z"
+                                fill="#F4F7F6"
+                                stroke="#D3DDD9"
+                                stroke-width="3"
+                            />
+                            <path
+                                d="M300 290h60v54q-30 28-60 0z"
+                                fill="#7A4A31"
+                            />
+                            <ellipse
+                                cx="330"
+                                cy="226"
+                                rx="66"
+                                ry="78"
+                                fill="#7A4A31"
+                            />
+                            <path
+                                d="M262 222C254 150 294 128 330 128s76 22 68 94c-14-40-36-58-68-58s-54 18-68 58z"
+                                fill="#1A1310"
+                            />
+                            <circle
+                                cx="302"
+                                cy="234"
+                                r="23"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="4"
+                            />
+                            <circle
+                                cx="358"
+                                cy="234"
+                                r="23"
+                                fill="none"
+                                stroke="#1A1310"
+                                stroke-width="4"
+                            />
+                            <path
+                                d="M325 232h10"
+                                stroke="#1A1310"
+                                stroke-width="4"
+                            />
+                            <circle cx="302" cy="236" r="5" fill="#241812" />
+                            <circle cx="358" cy="236" r="5" fill="#241812" />
+                            <path
+                                d="M298 270q32 26 64 0q-32 8-64 0z"
+                                fill="#fff"
+                                stroke="#4A241A"
+                                stroke-width="3"
+                                stroke-linejoin="round"
+                            />
+                            <circle cx="266" cy="262" r="6" fill="#E2B24D" />
+                            <circle cx="394" cy="262" r="6" fill="#E2B24D" />
+                            <path
+                                d="M270 346C240 424 264 486 322 496c48 8 78-26 74-58"
+                                fill="none"
+                                stroke="#2B2F33"
+                                stroke-width="7"
+                                stroke-linecap="round"
+                            />
+                            <circle
+                                cx="396"
+                                cy="440"
+                                r="15"
+                                fill="#C9D3D6"
+                                stroke="#2B2F33"
+                                stroke-width="4"
+                            />
+                        </svg>
+                    </div>
+                    <div
+                        style="
+                            position: relative;
+                            padding: 32px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: 12px;
+                        "
+                    >
+                        <a
+                            href="V3Home.dc.html"
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 12px;
+                            "
+                            ><svg
+                                aria-hidden="true"
+                                width="44"
+                                height="44"
+                                viewBox="0 0 44 44"
+                            >
+                                <rect
+                                    x="15"
+                                    y="2"
+                                    width="14"
+                                    height="40"
+                                    rx="5"
+                                    fill="#176B59"
+                                />
+                                <rect
+                                    x="2"
+                                    y="15"
+                                    width="40"
+                                    height="14"
+                                    rx="5"
+                                    fill="#176B59"
+                                />
+                                <path
+                                    d="M22 30C22 22 30 18 38 18C38 26 31 32 22 30z"
+                                    fill="#75B9A0"
+                                />
+                            </svg>
+                            <div
+                                style="
+                                    font-family:
+                                        Manrope, 'Inter', system-ui, sans-serif;
+                                    font-weight: 800;
+                                    font-size: 26px;
+                                    line-height: 1;
+                                    color: #244b45;
+                                    letter-spacing: 0.02em;
+                                "
+                            >
+                                NKWA
+                                <div
+                                    style="
+                                        font-size: 12px;
+                                        font-weight: 700;
+                                        letter-spacing: 0.2em;
+                                        color: #244b45;
+                                        margin-top: 4px;
+                                    "
+                                >
+                                    HEALTH CLINIC
+                                </div>
+                            </div></a
+                        ><a
+                            href="V3Home.dc.html"
+                            style="
+                                display: inline-flex;
+                                align-items: center;
+                                min-height: 44px;
+                                padding: 0 18px;
+                                border-radius: 999px;
+                                background: #fff;
+                                border: 1px solid #dce8e2;
+                                font-weight: 600;
+                                color: #244b45;
+                            "
+                            >&#8592; Website</a
+                        >
+                    </div>
+                    <div
+                        style="
+                            position: relative;
+                            margin-top: auto;
+                            padding: 32px;
+                        "
+                    >
+                        <div
+                            style="
+                                display: inline-block;
+                                background: rgba(255, 255, 255, 0.92);
+                                border-radius: 16px;
+                                padding: 18px 20px;
+                                max-width: 360px;
+                            "
+                        >
+                            <div
+                                style="
+                                    font-family:
+                                        Manrope, 'Inter', system-ui, sans-serif;
+                                    font-weight: 800;
+                                    font-size: 24px;
+                                    color: #244b45;
+                                    line-height: 1.2;
+                                "
+                            >
+                                Welcome back to the team.
+                            </div>
+                            <p
+                                style="
+                                    margin: 6px 0 0;
+                                    font-size: 15px;
+                                    line-height: 1.55;
+                                    color: #4b635d;
+                                "
+                            >
+                                For clinic staff only. Patient records are
+                                private and every access is logged.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="
+                        flex: 1 1 440px;
+                        min-width: 0;
+                        box-sizing: border-box;
+                        padding: 48px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: #fff;
+                    "
+                >
+                    <div
+                        style="
+                            width: 100%;
+                            max-width: 400px;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 20px;
+                        "
+                    >
+                        <div>
+                            <h1
+                                style="
+                                    margin: 0;
+                                    font-family:
+                                        Manrope, 'Inter', system-ui, sans-serif;
+                                    font-weight: 800;
+                                    font-size: 34px;
+                                    line-height: 1.1;
+                                    color: #244b45;
+                                "
+                            >
+                                Staff sign in
+                            </h1>
+                            <div
+                                style="
+                                    font-size: 16px;
+                                    color: #4b635d;
+                                    margin-top: 6px;
+                                "
+                            >
+                                Use the account your administrator created for
+                                you.
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                for="le"
+                                style="
+                                    display: block;
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    margin-bottom: 6px;
+                                "
+                                >Email</label
+                            ><input
+                                id="le"
+                                type="email"
+                                value=""
+                                placeholder="name@nkwa.example"
+                                style="
+                                    box-sizing: border-box;
+                                    width: 100%;
+                                    min-height: 48px;
+                                    padding: 11px 14px;
+                                    border: 1px solid #bcd2c8;
+                                    border-radius: 10px;
+                                    background: #fff;
+                                    font-size: 16px;
+                                    color: #16302b;
+                                "
+                            />
+                        </div>
+                        <div>
+                            <label
+                                for="lp"
+                                style="
+                                    display: block;
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    margin-bottom: 6px;
+                                "
+                                >Password</label
+                            ><input
+                                id="lp"
+                                type="password"
+                                value=""
+                                placeholder="Your password"
+                                style="
+                                    box-sizing: border-box;
+                                    width: 100%;
+                                    min-height: 48px;
+                                    padding: 11px 14px;
+                                    border: 1px solid #bcd2c8;
+                                    border-radius: 10px;
+                                    background: #fff;
+                                    font-size: 16px;
+                                    color: #16302b;
+                                "
+                            />
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                flex-wrap: wrap;
+                                align-items: center;
+                                justify-content: space-between;
+                                gap: 8px;
+                            "
+                        >
+                            <label
+                                style="
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    min-height: 44px;
+                                    font-size: 15px;
+                                "
+                                ><input
+                                    type="checkbox"
+                                    style="width: 20px; height: 20px"
+                                />Keep me signed in</label
+                            ><a
+                                href="V3Login.dc.html"
+                                style="
+                                    min-height: 44px;
+                                    display: inline-flex;
+                                    align-items: center;
+                                    font-size: 15px;
+                                    font-weight: 600;
+                                    color: #176b59;
+                                    text-decoration: underline;
+                                "
+                                >Forgot password?</a
+                            >
+                        </div>
+                        <button
+                            type="button"
+                            style="
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 10px;
+                                min-height: 52px;
+                                padding: 0 26px;
+                                border-radius: 999px;
+                                background: #176b59;
+                                color: #fff;
+                                font-weight: 700;
+                                font-size: 16px;
+                                border: 0;
+                                cursor: pointer;
+                                width: 100%;
+                            "
+                        >
+                            Sign in
+                        </button>
+                        <div
+                            style="
+                                font-size: 13px;
+                                line-height: 1.5;
+                                color: #4b635d;
+                            "
+                        >
+                            Are you a patient? You do not need an account to
+                            book.
+                            <a
+                                href="V3Home.dc.html"
+                                style="
+                                    font-weight: 600;
+                                    text-decoration: underline;
+                                    color: #176b59;
+                                "
+                                >Request an appointment</a
+                            >.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </x-dc>
+        <script
+            type="text/x-dc"
+            data-dc-script
+            data-props='{"$preview":{"width":1280,"height":820}}'
+        >
+            class Component extends DCLogic {
+            renderVals() {
+            return {};
+            }
+            }
+        </script>
+    </body>
+</html>
